@@ -1,0 +1,890 @@
+﻿@model HRMS_Foxlink.Models.Dashboard.DashboardViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Dashboard";
+}
+
+
+
+<div class="dashboard-heading-row">
+
+    <div>
+        <h3>
+            Welcome Back,
+            @Model.EmployeeName
+
+            <span class="welcome-wave">
+                👋
+            </span>
+        </h3>
+    </div>
+
+    <div class="dashboard-date">
+
+        <i class="bi bi-calendar3"></i>
+
+        <span>
+            @Model.CurrentDate.ToString("ddd, dd MMM yyyy")
+        </span>
+
+    </div>
+
+</div>
+
+
+<div class="summary-grid">
+
+    <div class="summary-card summary-blue">
+
+        <div class="summary-icon">
+            <i class="bi bi-people-fill"></i>
+        </div>
+
+        <div class="summary-info">
+
+            <span class="summary-title">
+                Total Employees
+            </span>
+
+            <strong class="summary-number">
+                @Model.Summary.TotalEmployees.ToString("N0")
+            </strong>
+
+        </div>
+
+        <div class="summary-wave"></div>
+
+    </div>
+
+
+    <div class="summary-card summary-green">
+
+        <div class="summary-icon">
+            <i class="bi bi-calendar-check-fill"></i>
+        </div>
+
+        <div class="summary-info">
+
+            <span class="summary-title">
+                Today's Attendance
+            </span>
+
+            <strong class="summary-number">
+                @Model.Summary.TodayAttendance.ToString("N0")
+            </strong>
+
+        </div>
+
+        <div class="summary-wave"></div>
+
+    </div>
+
+
+    <div class="summary-card summary-orange">
+
+        <div class="summary-icon">
+            <i class="bi bi-airplane-fill"></i>
+        </div>
+
+        <div class="summary-info">
+
+            <span class="summary-title">
+                On Leave Today
+            </span>
+
+            <strong class="summary-number">
+                @Model.Summary.OnLeaveToday
+            </strong>
+
+        </div>
+
+        <div class="summary-wave"></div>
+
+    </div>
+
+
+    <div class="summary-card summary-purple">
+
+        <div class="summary-icon">
+            <i class="bi bi-person-plus-fill"></i>
+        </div>
+
+        <div class="summary-info">
+
+            <span class="summary-title">
+                Pending Approvals
+            </span>
+
+            <strong class="summary-number">
+                @Model.Summary.PendingApprovals
+            </strong>
+
+        </div>
+
+        <div class="summary-wave"></div>
+
+    </div>
+
+</div>
+
+
+<div class="quick-actions-grid">
+
+    @foreach (var action in Model.QuickActions)
+    {
+        <a href="@action.Link"
+           class="quick-action-card @action.ColorClass">
+
+            @if (!string.IsNullOrWhiteSpace(action.Badge))
+            {
+                <span class="new-badge">
+                    @action.Badge
+                </span>
+            }
+
+            <div class="quick-action-icon">
+                <i class="bi bi-@action.Icon"></i>
+            </div>
+
+            <h3>
+                @action.Title
+            </h3>
+
+            <p>
+                @action.Description
+            </p>
+
+            <div class="quick-card-shine"></div>
+
+        </a>
+    }
+
+</div>
+
+
+<div class="charts-grid">
+
+    <div class="chart-card">
+
+        <div class="chart-header">
+
+            <div class="chart-title">
+
+                <div class="chart-title-icon blue">
+                    <i class="bi bi-bar-chart-fill"></i>
+                </div>
+
+                <h2>
+                    Attendance Overview
+                </h2>
+
+            </div>
+
+            <select class="chart-select"
+                    id="attendanceMonth">
+
+                <option>
+                    Dec 2026
+                </option>
+
+                <option>
+                    Nov 2026
+                </option>
+
+                <option>
+                    Oct 2026
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="attendance-chart-area">
+
+            <div class="donut-container">
+
+                <canvas id="attendanceChart"></canvas>
+
+                <div class="donut-center">
+
+                    <strong>
+                        @Model.Attendance.PresentPercentage.ToString("0.0")%
+                    </strong>
+
+                    <span>
+                        Attendance
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="attendance-legend">
+
+                <div class="legend-item">
+
+                    <div class="legend-name">
+
+                        <span class="legend-dot present"></span>
+
+                        Present
+
+                    </div>
+
+                    <div class="legend-value">
+
+                        <strong>
+                            @Model.Attendance.Present.ToString("N0")
+                        </strong>
+
+                        <span>
+                            (@Model.Attendance.PresentPercentage.ToString("0.0")%)
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <div class="legend-name">
+
+                        <span class="legend-dot leave"></span>
+
+                        On Leave
+
+                    </div>
+
+                    <div class="legend-value">
+
+                        <strong>
+                            @Model.Attendance.OnLeave
+                        </strong>
+
+                        <span>
+                            (@Model.Attendance.OnLeavePercentage.ToString("0.0")%)
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <div class="legend-name">
+
+                        <span class="legend-dot absent"></span>
+
+                        Absent
+
+                    </div>
+
+                    <div class="legend-value">
+
+                        <strong>
+                            @Model.Attendance.Absent
+                        </strong>
+
+                        <span>
+                            (@Model.Attendance.AbsentPercentage.ToString("0.0")%)
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="chart-card">
+
+        <div class="chart-header">
+
+            <div class="chart-title">
+
+                <div class="chart-title-icon purple">
+                    <i class="bi bi-bar-chart-line-fill"></i>
+                </div>
+
+                <h2>
+                    Leave Trend (Last 6 Months)
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="leave-chart-container">
+
+            <canvas id="leaveTrendChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+@if (TempData["ShowBirthday"] is bool showBirthday && showBirthday)
+{
+    <div class="anniversary-overlay birthday-overlay"
+         id="anniversaryOverlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="anniversaryTitle">
+
+        <div class="anniversary-effects" id="anniversaryEffects"></div>
+
+        <div class="anniversary-card birthday-card">
+
+            <div class="anniversary-topline">
+                FOXLINK · A SPECIAL DAY
+            </div>
+
+            <div class="anniversary-main-icon birthday-main-icon">
+                🎂
+            </div>
+
+            <div class="birthday-balloons">
+                🎈 🎉 🎈
+            </div>
+
+            <div class="anniversary-divider"></div>
+
+            <h1 id="anniversaryTitle">
+                Happy Birthday!
+            </h1>
+
+            <p class="anniversary-congratulations">
+                Many happy returns of the day,
+                <strong>@TempData["BirthdayEmployeeName"]!</strong>
+            </p>
+
+            <p class="anniversary-description">
+                Wishing you a wonderful birthday filled with happiness,
+                good health, success and beautiful memories.
+                May this year bring you new opportunities and achievements.
+            </p>
+
+            <div class="birthday-wish-card">
+                <span>🎁</span>
+                <strong>Celebrate, Smile and Shine!</strong>
+                <span>🎁</span>
+            </div>
+
+            <div class="anniversary-wishes">
+                🌸 Have an amazing birthday! 🌸
+            </div>
+
+            <button type="button"
+                    class="anniversary-continue"
+                    id="anniversaryContinue">
+
+                Continue to Dashboard
+                <span>→</span>
+
+            </button>
+
+            <div class="anniversary-footer">
+                CELEBRATING YOU · FOXLINK FAMILY
+            </div>
+
+        </div>
+    </div>
+}
+else if (TempData["ShowWorkAnniversary"] is bool showAnniversary && showAnniversary)
+{
+    <div class="anniversary-overlay"
+         id="anniversaryOverlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="anniversaryTitle">
+
+        <div class="anniversary-effects" id="anniversaryEffects"></div>
+
+        <div class="anniversary-card">
+
+            <div class="anniversary-topline">
+                FOXLINK · A SPECIAL MILESTONE
+            </div>
+
+            <div class="anniversary-main-icon">🎉</div>
+
+            <div class="anniversary-year">
+                <span>1</span>
+                <small>YEAR</small>
+            </div>
+
+            <div class="anniversary-divider"></div>
+
+            <h1 id="anniversaryTitle">
+                Happy 1st Work Anniversary!
+            </h1>
+
+            <p class="anniversary-congratulations">
+                Congratulations, <strong>SHARATH GOUD!</strong>
+            </p>
+
+            <p class="anniversary-description">
+                One year of dedication, commitment and achievements.
+                Thank you for being a valuable part of the Foxlink family.
+            </p>
+
+            <div class="anniversary-date">
+                <span>YOUR MILESTONE</span>
+                <strong>09 DECEMBER 2026</strong>
+            </div>
+
+            <div class="anniversary-wishes">
+                🌸 Here's to many more successful years together! 🌸
+            </div>
+
+            <button type="button"
+                    class="anniversary-continue"
+                    id="anniversaryContinue">
+                Continue to Dashboard
+                <span>→</span>
+            </button>
+
+            <div class="anniversary-footer">
+                CELEBRATING YOUR JOURNEY WITH FOXLINK
+            </div>
+
+        </div>
+    </div>
+}
+
+
+
+
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <script>
+
+        const attendanceData = {
+            present: @Model.Attendance.Present,
+            leave: @Model.Attendance.OnLeave,
+            absent: @Model.Attendance.Absent
+        };
+
+
+        const leaveLabels = [
+            @Html.Raw(string.Join(",", Model.LeaveTrend.Select(x => $"'{x.Month}'")))
+        ];
+
+
+        const leaveValues = [
+            @Html.Raw(string.Join(",", Model.LeaveTrend.Select(x => x.LeaveCount)))
+        ];
+
+
+        const attendanceCanvas =
+            document.getElementById("attendanceChart");
+
+
+        if (attendanceCanvas) {
+
+            new Chart(attendanceCanvas, {
+
+                type: "doughnut",
+
+                data: {
+
+                    labels: [
+                        "Present",
+                        "On Leave",
+                        "Absent"
+                    ],
+
+                    datasets: [
+                        {
+                            data: [
+                                attendanceData.present,
+                                attendanceData.leave,
+                                attendanceData.absent
+                            ],
+
+                            backgroundColor: [
+                                "#22b455",
+                                "#2588e8",
+                                "#ef3b3b"
+                            ],
+
+                            borderWidth: 0,
+
+                            spacing: 2,
+
+                            hoverOffset: 5
+                        }
+                    ]
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    cutout: "68%",
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        },
+
+                        tooltip: {
+
+                            backgroundColor: "#132c62",
+
+                            padding: 12,
+
+                            titleFont: {
+                                size: 13
+                            },
+
+                            bodyFont: {
+                                size: 13
+                            }
+
+                        }
+
+                    },
+
+                    animation: {
+
+                        animateRotate: true,
+
+                        duration: 1200,
+
+                        easing: "easeOutQuart"
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+        const leaveCanvas =
+            document.getElementById("leaveTrendChart");
+
+
+        if (leaveCanvas) {
+
+            const gradient =
+                leaveCanvas
+                    .getContext("2d")
+                    .createLinearGradient(0, 0, 0, 300);
+
+
+            gradient.addColorStop(
+                0,
+                "rgba(103, 54, 220, 0.25)"
+            );
+
+
+            gradient.addColorStop(
+                1,
+                "rgba(103, 54, 220, 0.02)"
+            );
+
+
+            new Chart(leaveCanvas, {
+
+                type: "line",
+
+                data: {
+
+                    labels: leaveLabels,
+
+                    datasets: [
+
+                        {
+
+                            data: leaveValues,
+
+                            borderColor: "#6736dc",
+
+                            backgroundColor: gradient,
+
+                            borderWidth: 3,
+
+                            fill: true,
+
+                            tension: 0.42,
+
+                            pointRadius: 5,
+
+                            pointHoverRadius: 7,
+
+                            pointBackgroundColor: "#ffffff",
+
+                            pointBorderColor: "#6736dc",
+
+                            pointBorderWidth: 3
+
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    interaction: {
+
+                        intersect: false,
+
+                        mode: "index"
+
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        },
+
+                        tooltip: {
+
+                            backgroundColor: "#132c62",
+
+                            padding: 12,
+
+                            displayColors: false,
+
+                            callbacks: {
+
+                                label: function (context) {
+
+                                    return " Leaves: " +
+                                        context.parsed.y;
+
+                                }
+
+                            }
+
+                        }
+
+                    },
+
+                    scales: {
+
+                        x: {
+
+                            grid: {
+                                display: false
+                            },
+
+                            border: {
+                                display: false
+                            },
+
+                            ticks: {
+
+                                color: "#1c3159",
+
+                                font: {
+                                    size: 12,
+                                    weight: "500"
+                                }
+
+                            }
+
+                        },
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            suggestedMax: 50,
+
+                            border: {
+                                display: false
+                            },
+
+                            grid: {
+
+                                color:
+                                    "rgba(24, 53, 101, 0.08)"
+
+                            },
+
+                            ticks: {
+
+                                color: "#1c3159",
+
+                                stepSize: 10,
+
+                                font: {
+                                    size: 12
+                                }
+
+                            }
+
+                        }
+
+                    },
+
+                    animation: {
+
+                        duration: 1400,
+
+                        easing: "easeOutQuart"
+
+                    }
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const overlay = document.getElementById("anniversaryOverlay");
+
+            if (!overlay) return;
+
+            const effects = document.getElementById("anniversaryEffects");
+            const closeButton = document.getElementById("anniversaryContinue");
+
+            const confettiColors = [
+                "#ffdf80",
+                "#ffffff",
+                "#ff6b9d",
+                "#69e4d0",
+                "#9d8cff",
+                "#ff9b52",
+                "#f7f0b2"
+            ];
+
+            // Create the confetti explosion
+
+            for (let i = 0; i < 130; i++) {
+
+                const particle = document.createElement("span");
+
+                particle.className = "anniversary-confetti";
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 140 + Math.random() * 650;
+
+                particle.style.setProperty(
+                    "--dx",
+                    Math.cos(angle) * distance + "px"
+                );
+
+                particle.style.setProperty(
+                    "--dy",
+                    Math.sin(angle) * distance + "px"
+                );
+
+                particle.style.setProperty(
+                    "--spin",
+                    Math.random() * 1000 + "deg"
+                );
+
+                particle.style.background =
+                    confettiColors[
+                        Math.floor(Math.random() * confettiColors.length)
+                    ];
+
+                particle.style.animationDelay =
+                    Math.random() * .7 + "s";
+
+                effects.appendChild(particle);
+            }
+
+            // Create falling flowers
+
+            const flowers = ["🌸", "🌺", "🌼", "🌷", "🌹"];
+
+            for (let i = 0; i < 32; i++) {
+
+                const flower = document.createElement("span");
+
+                flower.className = "anniversary-flower";
+
+                flower.textContent =
+                    flowers[Math.floor(Math.random() * flowers.length)];
+
+                flower.style.left = Math.random() * 100 + "%";
+
+                flower.style.fontSize =
+                    (17 + Math.random() * 19) + "px";
+
+                flower.style.animationDuration =
+                    (6 + Math.random() * 7) + "s";
+
+                flower.style.animationDelay =
+                    Math.random() * 6 + "s";
+
+                flower.style.setProperty(
+                    "--sway",
+                    (Math.random() * 180 - 90) + "px"
+                );
+
+                effects.appendChild(flower);
+            }
+
+            // Close celebration
+
+            function closeAnniversary() {
+
+                if (overlay.classList.contains("is-closing")) return;
+
+                overlay.classList.add("is-closing");
+
+                window.setTimeout(function () {
+                    overlay.remove();
+                }, 400);
+            }
+
+            if (closeButton) {
+
+                closeButton.addEventListener(
+                    "click",
+                    closeAnniversary
+                );
+
+                closeButton.focus();
+            }
+
+            // Close using Escape key
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape") {
+                    closeAnniversary();
+                }
+
+            });
+
+        });
+    </script>
+
+}

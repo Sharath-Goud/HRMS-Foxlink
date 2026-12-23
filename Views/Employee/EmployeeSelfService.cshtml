@@ -1,0 +1,274 @@
+﻿@model HRMS_Foxlink.Models.Employee.EmployeeLeaveViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Employee Self-Service";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/pages/employee-self-service.css"
+          asp-append-version="true" />
+}
+
+<div class="ess-page">
+
+    <div class="ess-heading">
+        <div>
+            <h2>
+                <i class="bi bi-person-workspace"></i>
+                Employee Self-Service
+            </h2>
+            <p>View your leave applications, approval status and rejection details.</p>
+        </div>
+
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="ess-back-link">
+            <i class="bi bi-arrow-left"></i>
+            Dashboard
+        </a>
+    </div>
+
+    <div class="ess-profile">
+        <div class="ess-avatar">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div>
+            <h3>@Model.EmployeeName</h3>
+            <span>Employee ID: @Model.EmployeeId</span>
+        </div>
+
+        <div class="ess-profile-label">
+            <i class="bi bi-shield-check"></i>
+            Employee Self-Service
+        </div>
+    </div>
+
+    <div class="ess-summary-grid">
+
+        <div class="ess-summary-card total">
+            <div class="ess-summary-icon">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <div>
+                <span>Total Requests</span>
+                <strong>@Model.TotalRequests</strong>
+            </div>
+        </div>
+
+        <div class="ess-summary-card approved">
+            <div class="ess-summary-icon">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div>
+                <span>Approved</span>
+                <strong>@Model.ApprovedCount</strong>
+            </div>
+        </div>
+
+        <div class="ess-summary-card rejected">
+            <div class="ess-summary-icon">
+                <i class="bi bi-x-circle"></i>
+            </div>
+            <div>
+                <span>Rejected</span>
+                <strong>@Model.RejectedCount</strong>
+            </div>
+        </div>
+
+        <div class="ess-summary-card pending">
+            <div class="ess-summary-icon">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div>
+                <span>Pending</span>
+                <strong>@Model.PendingCount</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="ess-content-card">
+
+        <div class="ess-content-header">
+            <div>
+                <h3>My Leave Applications</h3>
+                <p>Track your leave requests and approval history.</p>
+            </div>
+
+            <span class="ess-record-count">
+                @Model.TotalRequests Records
+            </span>
+        </div>
+
+        <div class="ess-filters">
+
+            <button type="button" class="ess-filter active" data-filter="All">
+                All <span>@Model.TotalRequests</span>
+            </button>
+
+            <button type="button" class="ess-filter" data-filter="Approved">
+                Approved <span>@Model.ApprovedCount</span>
+            </button>
+
+            <button type="button" class="ess-filter" data-filter="Rejected">
+                Rejected <span>@Model.RejectedCount</span>
+            </button>
+
+            <button type="button" class="ess-filter" data-filter="Pending">
+                Pending <span>@Model.PendingCount</span>
+            </button>
+
+        </div>
+
+        <div class="ess-table-wrapper">
+
+            <table class="ess-table">
+
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Leave Type</th>
+                        <th>From Date</th>
+                        <th>To Date</th>
+                        <th>Days</th>
+                        <th>Applied Date</th>
+                        <th>Approver</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody id="essLeaveTable">
+
+                    @foreach (var item in Model.LeaveRecords.OrderByDescending(x => x.AppliedDate))
+                    {
+                        var leaveIcon = item.LeaveType switch
+                        {
+                            "Casual Leave" => "bi-calendar-check casual-icon",
+                            "Sick Leave" => "bi-heart-pulse sick-icon",
+                            "Earned Leave" => "bi-calendar2-week earned-icon",
+                            _ => "bi-calendar-event"
+                        };
+
+                        var statusIcon = item.Status switch
+                        {
+                            "Approved" => "bi-check-circle-fill",
+                            "Rejected" => "bi-x-circle-fill",
+                            _ => "bi-clock-fill"
+                        };
+
+                        <tr data-status="@item.Status">
+
+                            <td>
+                                <span class="ess-request-id">
+                                    @item.RequestId
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="ess-leave-type">
+                                    <i class="bi @leaveIcon"></i>
+                                    @item.LeaveType
+                                </div>
+                            </td>
+
+                            <td class="ess-date-period">
+                                @item.FromDate.ToString("dd-MMM-yyyy")
+                            </td>
+
+                            <td class="ess-date-period">
+                                @item.ToDate.ToString("dd-MMM-yyyy")
+                            </td>
+
+                            <td>@item.TotalDays.ToString("0.##")</td>
+
+                            <td class="ess-date-period">
+                                @item.AppliedDate.ToString("dd-MMM-yyyy")
+                            </td>
+
+                            <td>@item.Approver</td>
+
+                            <td>
+                                <span class="ess-status @item.Status.ToLowerInvariant()">
+                                    <i class="bi @statusIcon"></i>
+                                    @item.Status
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="ess-remarks"
+                                      title="@item.Remarks">
+                                    @item.Remarks
+                                </span>
+                            </td>
+
+                        </tr>
+                    }
+
+                    <tr id="essEmptyRow" style="display:none;">
+                        <td colspan="9" class="ess-empty">
+                            <i class="bi bi-inbox"></i>
+                            <strong>No leave records found</strong>
+                            <span>There are no applications under this status.</span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const filterButtons = document.querySelectorAll(".ess-filter");
+            const rows = document.querySelectorAll("#essLeaveTable tr[data-status]");
+            const emptyRow = document.getElementById("essEmptyRow");
+
+            filterButtons.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const selectedFilter = this.dataset.filter;
+                    let visibleCount = 0;
+
+                    filterButtons.forEach(function (item) {
+                        item.classList.remove("active");
+                    });
+
+                    this.classList.add("active");
+
+                    rows.forEach(function (row) {
+
+                        const matches =
+                            selectedFilter === "All" ||
+                            row.dataset.status === selectedFilter;
+
+                        row.style.display = matches ? "" : "none";
+
+                        if (matches) {
+                            visibleCount++;
+                        }
+                    });
+
+                    emptyRow.style.display =
+                        visibleCount === 0 ? "" : "none";
+                });
+
+            });
+
+        });
+    </script>
+}

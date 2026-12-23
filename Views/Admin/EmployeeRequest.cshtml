@@ -1,0 +1,606 @@
+﻿@{
+    ViewData["Title"] = "Employee Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* =========================================
+           EMPLOYEE REQUEST - PAGE DESIGN
+           ========================================= */
+
+    .employee-request-page,
+    .employee-request-page * {
+        box-sizing: border-box;
+    }
+
+    .employee-request-page {
+        width: 100%;
+        min-height: calc(100vh - 65px);
+        padding: 10px 14px;
+        background: #f0f4f9;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #344256;
+    }
+
+    /* Main panel */
+
+    .request-panel {
+        width: 100%;
+        background: #fff;
+        border: 1px solid #d7e1eb;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(30, 64, 100, .06);
+    }
+
+    .request-panel-header {
+        min-height: 45px;
+        padding: 9px 15px;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #3283c8, #1769a8);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .request-panel-body {
+        padding: 12px 14px 15px;
+    }
+
+
+    .request-filter-grid {
+        display: grid;
+        grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) minmax(170px, 1.15fr) auto auto;
+        gap: 12px;
+        align-items: end;
+        margin-bottom: 10px;
+    }
+
+    .request-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+    }
+
+        .request-field label {
+            display: block;
+            margin: 0;
+            color: #263b53;
+            font-size: 12px;
+            font-weight: 650;
+            line-height: 18px;
+        }
+
+        .request-field input,
+        .request-field select {
+            width: 100%;
+            height: 37px;
+            padding: 0 10px;
+            border: 1px solid #d5dce5;
+            border-radius: 6px;
+            background: #fff;
+            color: #475569;
+            font-size: 12px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+            .request-field input:focus,
+            .request-field select:focus {
+                border-color: #3283c8;
+                box-shadow: 0 0 0 3px rgba(50, 131, 200, .10);
+            }
+
+    /* Filter buttons */
+
+    .request-btn {
+        height: 37px;
+        min-width: 88px;
+        padding: 0 13px;
+        border: none;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #0bad78, #079963);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: .2s;
+    }
+
+        .request-btn:hover {
+            background: #078858;
+            transform: translateY(-1px);
+        }
+
+        .request-btn i {
+            margin-right: 4px;
+        }
+
+    /* =========================================
+           TABLE CARD
+           ========================================= */
+
+    .request-table-card {
+        width: 100%;
+        padding: 11px 12px 13px;
+        background: #fff;
+        border: 1px solid #e0e7ef;
+        border-radius: 7px;
+    }
+
+    /* Table toolbar */
+
+    .request-table-tools {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 11px;
+        color: #475569;
+        font-size: 12px;
+    }
+
+    .request-table-length,
+    .request-table-search {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .request-table-tools select,
+    .request-table-tools input {
+        height: 34px;
+        padding: 0 9px;
+        border: 1px solid #d5dce5;
+        border-radius: 5px;
+        background: #fff;
+        color: #475569;
+        font-size: 12px;
+        outline: none;
+    }
+
+        .request-table-tools select:focus,
+        .request-table-tools input:focus {
+            border-color: #3283c8;
+            box-shadow: 0 0 0 2px rgba(50, 131, 200, .10);
+        }
+
+    .request-table-tools select {
+        width: 65px;
+    }
+
+    .request-table-tools input {
+        width: 190px;
+    }
+
+    /* =========================================
+           EMPLOYEE REQUEST TABLE
+           ========================================= */
+
+    .request-table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #e1e7ee;
+        border-radius: 6px;
+    }
+
+    .request-table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: auto;
+    }
+
+        /* Table header */
+
+        .request-table thead th {
+            padding: 11px 12px;
+            background: linear-gradient(135deg, #3283c8, #1769a8);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            border: none;
+            border-right: 1px solid rgba(255, 255, 255, .15);
+            border-bottom: 2px solid #145b93;
+        }
+
+            .request-table thead th:first-child {
+                border-top-left-radius: 5px;
+            }
+
+            .request-table thead th:last-child {
+                border-top-right-radius: 5px;
+                border-right: none;
+            }
+
+        /* Table body */
+
+        .request-table tbody td {
+            padding: 11px 12px;
+            color: #475569;
+            font-size: 12px;
+            vertical-align: middle;
+            border: none;
+            border-bottom: 1px solid #e8edf3;
+            background: #fff;
+        }
+
+        .request-table tbody tr:nth-child(even) td {
+            background: #f5f9fd;
+        }
+
+        .request-table tbody tr:hover td {
+            background: #eaf4ff;
+        }
+
+        .request-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+    /* Empty table message */
+
+    .request-empty {
+        padding: 19px !important;
+        text-align: center !important;
+        color: #78879a !important;
+        font-size: 12px !important;
+    }
+
+    /* =========================================
+           TABLE FOOTER AND PAGINATION
+           ========================================= */
+
+    .request-table-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding-top: 12px;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .request-pagination {
+        display: flex;
+        gap: 6px;
+    }
+
+        .request-pagination button {
+            height: 33px;
+            min-width: 52px;
+            padding: 0 11px;
+            border: 1px solid #dce2e9;
+            border-radius: 5px;
+            background: #fff;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+            .request-pagination button:disabled {
+                opacity: .5;
+                cursor: not-allowed;
+            }
+
+    /* =========================================
+           RESPONSIVE DESIGN
+           ========================================= */
+
+    @@media (max-width: 1050px) {
+        .request-filter-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 11px;
+        }
+    }
+
+    @@media (max-width: 650px) {
+        .employee-request-page {
+            padding: 7px;
+        }
+
+        .request-panel-body {
+            padding: 10px;
+        }
+
+        .request-filter-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .request-table-tools {
+            flex-wrap: wrap;
+        }
+
+        .request-table-search {
+            width: 100%;
+        }
+
+        .request-table-tools input {
+            flex: 1;
+            width: auto;
+        }
+
+        .request-table-footer {
+            flex-wrap: wrap;
+        }
+    }
+
+    @@media (max-width: 420px) {
+        .request-filter-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="employee-request-page">
+
+    <div class="request-panel">
+
+        <!-- PAGE HEADER -->
+
+        <div class="request-panel-header">
+            <i class="bi bi-person-plus me-2"></i>
+            Employee Request
+        </div>
+
+        <div class="request-panel-body">
+
+            <!-- FILTER SECTION -->
+
+            <div class="request-filter-grid">
+
+                <!-- FROM DATE -->
+
+                <div class="request-field">
+
+                    <label for="requestFromDate">
+                        From Date
+                    </label>
+
+                    <input type="date"
+                           id="requestFromDate" />
+
+                </div>
+
+                <!-- TO DATE -->
+
+                <div class="request-field">
+
+                    <label for="requestToDate">
+                        To Date
+                    </label>
+
+                    <input type="date"
+                           id="requestToDate" />
+
+                </div>
+
+                <!-- EMPLOYEE -->
+
+                <div class="request-field">
+
+                    <label for="requestEmployee">
+                        Employee
+                    </label>
+
+                    <select id="requestEmployee">
+
+                        <option value="">
+                            -- Select Employee --
+                        </option>
+
+                        <option value="2063907">
+                            G SHARATH GOUD - 2063907
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- SEARCH BUTTON -->
+
+                <button type="button"
+                        class="request-btn"
+                        onclick="searchEmployeeRequests()">
+
+                    <i class="bi bi-search"></i>
+                    Search
+
+                </button>
+
+                <!-- GET ALL BUTTON -->
+
+                <button type="button"
+                        class="request-btn"
+                        onclick="resetEmployeeRequests()">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Get All
+
+                </button>
+
+            </div>
+
+            <!-- TABLE SECTION -->
+
+            <div class="request-table-card">
+
+                <!-- TABLE TOOLBAR -->
+
+                <div class="request-table-tools">
+
+                    <div class="request-table-length">
+
+                        <span>Show</span>
+
+                        <select id="requestPageSize">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+
+                        <span>entries</span>
+
+                    </div>
+
+                    <div class="request-table-search">
+
+                        <label for="requestTableSearch">
+                            Search:
+                        </label>
+
+                        <input type="text"
+                               id="requestTableSearch"
+                               placeholder="Search..." />
+
+                    </div>
+
+                </div>
+
+                <!-- EMPLOYEE REQUEST TABLE -->
+
+                <div class="request-table-scroll">
+
+                    <table class="request-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Employee Id</th>
+                                <th>Employee Name</th>
+                                <th>Leave Type</th>
+                                <th>Request Date</th>
+                                <th>Day Type</th>
+                                <th>Reason</th>
+                                <th>Applied By</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="employeeRequestBody">
+
+                            <tr>
+                                <td colspan="8" class="request-empty">
+                                    No data available in table
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- TABLE FOOTER -->
+
+                <div class="request-table-footer">
+
+                    <span id="requestEntryCount">
+                        Showing 0 to 0 of 0 entries
+                    </span>
+
+                    <div class="request-pagination">
+
+                        <button type="button" disabled>
+                            Previous
+                        </button>
+
+                        <button type="button" disabled>
+                            Next
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    /* =========================================
+       EMPLOYEE REQUEST PAGE FUNCTIONS
+       Static UI only - no database connection
+       ========================================= */
+
+    function showEmptyRequestTable() {
+
+        document.getElementById("employeeRequestBody").innerHTML = `
+            <tr>
+                <td colspan="8" class="request-empty">
+                    No data available in table
+                </td>
+            </tr>
+        `;
+
+        document.getElementById("requestEntryCount").textContent =
+            "Showing 0 to 0 of 0 entries";
+
+    }
+
+    /* SEARCH */
+
+    function searchEmployeeRequests() {
+
+        const fromDate =
+            document.getElementById("requestFromDate").value;
+
+        const toDate =
+            document.getElementById("requestToDate").value;
+
+        if (fromDate && toDate && fromDate > toDate) {
+
+            alert("From Date cannot be greater than To Date.");
+
+            return;
+        }
+
+        showEmptyRequestTable();
+
+    }
+
+    /* GET ALL / RESET FILTERS */
+
+    function resetEmployeeRequests() {
+
+        document.getElementById("requestFromDate").value = "";
+
+        document.getElementById("requestToDate").value = "";
+
+        document.getElementById("requestEmployee").value = "";
+
+        document.getElementById("requestTableSearch").value = "";
+
+        document.getElementById("requestPageSize").value = "10";
+
+        showEmptyRequestTable();
+
+    }
+
+    /* STATIC TABLE SEARCH */
+
+    document.getElementById("requestTableSearch")
+        .addEventListener("input", function () {
+
+            // No records are currently loaded.
+            // This will be connected to the actual data later.
+
+            if (this.value.trim() !== "") {
+                showEmptyRequestTable();
+            }
+
+        });
+
+</script>

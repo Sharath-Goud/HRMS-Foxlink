@@ -1,0 +1,3469 @@
+﻿@model HRMS_Foxlink.Models.Employee.EmpProfileViewModal
+
+@{
+    ViewData["Title"] = "My Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/pages/employee-profile.css"
+          asp-append-version="true" />
+}
+
+<div class="employee-profile-page">
+
+    <div class="profile-layout">
+
+
+
+
+
+
+
+
+        <main class="profile-content">
+
+
+            <section class="profile-tab-content active" data-profile-content="company">
+
+                <div class="company-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-building"></i>
+                                Company Details
+                            </h3>
+                            <p>Employee employment and organizational information</p>
+                        </div>
+
+                        <span class="company-status">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span id="companyStatusText">@Model.Emp_Status</span>
+                        </span>
+                    </div>
+
+                    <div class="company-profile-body">
+
+                        <div class="company-profile-photo">
+
+                            <div class="company-avatar">
+                                <img id="companyEmployeePhoto"
+                                     src="@Url.Content($"~/images/employees/{Model.EmployeeId}.jpg")"
+                                     alt="Employee photo"
+                                     onerror="this.hidden=true; document.getElementById('companyPhotoFallback').style.display='flex';" />
+
+                                <i id="companyPhotoFallback"
+                                   class="bi bi-person-fill company-avatar-fallback"></i>
+                            </div>
+
+                            <h4 id="companyEmployeeName">@Model.EmployeeName</h4>
+
+                            <span>Employee ID: @Model.EmployeeId</span>
+
+                            <input type="file"
+                                   id="companyPhotoInput"
+                                   accept="image/jpeg,image/png,image/webp"
+                                   hidden
+                                   disabled />
+
+                            <button type="button"
+                                    class="company-photo-button"
+                                    id="companyPhotoButton"
+                                    disabled>
+                                <i class="bi bi-camera"></i>
+                                Change Photo
+                            </button>
+
+                            <small class="company-photo-hint">JPG, PNG or WEBP</small>
+
+                        </div>
+
+                        <div class="company-profile-fields" id="companyProfileFields">
+
+                            <div class="company-field">
+                                <label>Pay Group</label>
+                                <input data-company-field="PayGroup" value="@Model.PayGroup" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Associate Code</label>
+                                <input data-company-field="AssociateCode" value="@Model.AssociateCode" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Name</label>
+                                <input data-company-field="EmployeeName" value="@Model.EmployeeName" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Gender</label>
+                                <input data-company-field="Gender" value="@Model.Gender" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Date of Joining</label>
+                                <input data-company-field="JoiningDate" value="@Model.JoiningDate" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Date of Leaving</label>
+                                <input data-company-field="DateOfLeaving" value="@Model.DateOfLeaving" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Status</label>
+                                <input data-company-field="Emp_Status" value="@Model.Emp_Status" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Official Email</label>
+                                <input data-company-field="Email" value="@Model.Email" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Section</label>
+                                <input data-company-field="Section" value="@Model.Section" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Reside</label>
+                                <input data-company-field="Reside" value="@Model.Reside" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Job Serial</label>
+                                <input data-company-field="JobSerial" value="@Model.JobSerial" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Job Position</label>
+                                <input data-company-field="JobPosition" value="@Model.JobPosition" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Job Name</label>
+                                <input data-company-field="JobName" value="@Model.JobName" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Job Title</label>
+                                <input data-company-field="JobTitle" value="@Model.JobTitle" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Salary Grade</label>
+                                <input data-company-field="SalaryGrade" value="@Model.SalaryGrade" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Education</label>
+                                <input data-company-field="Education" value="@Model.Education" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Graduate</label>
+                                <input data-company-field="Graduate" value="@Model.Graduate" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Support</label>
+                                <input data-company-field="Support" value="-" disabled />
+                            </div>
+
+                            <div class="company-field">
+                                <label>Nationality</label>
+                                <input data-company-field="Nationality" value="@Model.Nationality" disabled />
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="company-profile-footer">
+
+                        <span>
+                            <i class="bi bi-shield-check"></i>
+                            Employee information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-edit"
+                                    id="companyEditBtn">
+                                <i class="bi bi-pencil-square"></i>
+                                Edit
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="companyCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="companySaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            @* statutory details *@
+            <section class="profile-tab-content"
+                     data-profile-content="statutory">
+
+                <div class="company-profile-card statutory-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-shield-check"></i>
+                                Statutory Details
+                            </h3>
+                            <p>Employee statutory and compliance information</p>
+                        </div>
+
+                        <button type="button"
+                                class="statutory-edit-icon"
+                                id="statutoryEditBtn"
+                                title="Edit Statutory Details">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="statutory-profile-body">
+
+                        <div class="statutory-fields">
+
+                            <div class="statutory-field">
+                                <label>PF Number</label>
+                                <input type="text" data-statutory-field="PFNumber" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>PF Applicable</label>
+                                <input type="text" data-statutory-field="PFApplicable" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>ESI Number</label>
+                                <input type="text" data-statutory-field="ESINumber" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>PTax Location</label>
+                                <input type="text" data-statutory-field="PTaxLocation" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>TAX Applicable</label>
+                                <input type="text" data-statutory-field="TAXApplicable" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>PAN Card Number</label>
+                                <input type="text" data-statutory-field="PANCardNumber" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>Husband Name on Online PF</label>
+                                <input type="text" data-statutory-field="HusbandNameOnlinePF" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>Expatriate</label>
+                                <input type="text" data-statutory-field="Expatriate" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>LWF Location</label>
+                                <input type="text" data-statutory-field="LWFLocation" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>Notice Period Days</label>
+                                <input type="number" data-statutory-field="NoticePeriodDays" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>UAN Number</label>
+                                <input type="text" data-statutory-field="UANNumber" value="" disabled />
+                            </div>
+
+                            <div class="statutory-field">
+                                <label>Aadhaar Number</label>
+                                <input type="password"
+                                       data-statutory-field="AadhaarNumber"
+                                       value=""
+                                       autocomplete="off"
+                                       disabled />
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="company-profile-footer">
+
+                        <span>
+                            <i class="bi bi-shield-check"></i>
+                            Employee statutory information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="statutoryCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="statutorySaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            @* Bank details *@
+
+            <section class="profile-tab-content"
+                     data-profile-content="bank">
+
+                <div class="company-profile-card bank-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-bank"></i>
+                                Bank Details
+                            </h3>
+                            <p>Employee banking information</p>
+                        </div>
+
+                        <button type="button"
+                                class="statutory-edit-icon"
+                                id="bankEditBtn"
+                                title="Edit Bank Details">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="bank-profile-body">
+
+                        <div class="bank-fields">
+
+                            <div class="bank-field">
+                                <label>Bank Name</label>
+                                <input type="text"
+                                       data-bank-field="BankName"
+                                       value="HDFC Bank"
+                                       disabled />
+                            </div>
+
+                            <div class="bank-field">
+                                <label>Account Number</label>
+                                <input type="password"
+                                       data-bank-field="AccountNumber"
+                                       value="50100894796979"
+                                       autocomplete="off"
+                                       disabled />
+                            </div>
+
+                            <div class="bank-field">
+                                <label>IFSC Code</label>
+                                <input type="text"
+                                       data-bank-field="IFSCCode"
+                                       value="HDFC0002703"
+                                       disabled />
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="company-profile-footer">
+
+                        <span>
+                            <i class="bi bi-shield-check"></i>
+                            Employee banking information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="bankCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="bankSaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            @* Academic Qualification *@
+
+            <section class="profile-tab-content"
+                     data-profile-content="academic">
+
+                <div class="company-profile-card academic-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-mortarboard"></i>
+                                Academic Qualification
+                            </h3>
+                            <p>Employee education and qualification history</p>
+                        </div>
+
+                        <button type="button"
+                                class="statutory-edit-icon"
+                                id="academicEditBtn"
+                                title="Edit Academic Qualification">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="academic-table-wrapper">
+
+                        <div class="academic-toolbar">
+                            <span id="academicRecordCount">3 qualifications</span>
+
+                            <button type="button"
+                                    class="academic-add-btn"
+                                    id="academicAddBtn"
+                                    hidden>
+                                <i class="bi bi-plus-lg"></i>
+                                Add Qualification
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="academic-table">
+                                <thead>
+                                    <tr>
+                                        <th>Education</th>
+                                        <th>Course</th>
+                                        <th>College</th>
+                                        <th>University</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Percentage</th>
+                                        <th class="academic-actions-column">Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="academicTableBody">
+
+                                    <tr>
+                                        <td>Graduation</td>
+                                        <td>BTECH</td>
+                                        <td>G pulla reddy engineering college</td>
+                                        <td>Jawaharlal Nehru Technological University</td>
+                                        <td>2019</td>
+                                        <td>2023</td>
+                                        <td>70</td>
+                                        <td></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Secondary</td>
+                                        <td>MPC</td>
+                                        <td>Sri Chaitanya junior college</td>
+                                        <td>Sri Chaitanya junior college</td>
+                                        <td>2017</td>
+                                        <td>2019</td>
+                                        <td>91</td>
+                                        <td></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>SSC</td>
+                                        <td>10</td>
+                                        <td>Ravindra Bharathi high school</td>
+                                        <td>Ravindra Bharathi high school</td>
+                                        <td>2016</td>
+                                        <td>2017</td>
+                                        <td>90</td>
+                                        <td></td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                    <div class="company-profile-footer academic-footer">
+
+                        <span>
+                            <i class="bi bi-mortarboard"></i>
+                            Academic information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="academicCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="academicSaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            @* uploaded documents *@
+            <section class="profile-tab-content"
+                     data-profile-content="documents">
+                <div class="company-profile-card">
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>Documents</h3>
+                            <p>Employee uploaded documents</p>
+                        </div>
+                    </div>
+                    <div class="company-empty-state">
+                        Employee documents will be displayed here.
+                    </div>
+                </div>
+            </section>
+
+            @* previous-employment *@
+
+            <section class="profile-tab-content"
+                     data-profile-content="previous-employment">
+
+                <div class="company-profile-card previous-employment-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-briefcase"></i>
+                                Previous Employment
+                            </h3>
+                            <p>Employee previous work experience and employment history</p>
+                        </div>
+
+                        <button type="button"
+                                class="statutory-edit-icon"
+                                id="previousEmploymentEditBtn"
+                                title="Edit Previous Employment">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="previous-employment-wrapper">
+
+                        <div class="previous-employment-toolbar">
+                            <span id="previousEmploymentCount">1 employment record</span>
+
+                            <button type="button"
+                                    class="academic-add-btn"
+                                    id="previousEmploymentAddBtn"
+                                    hidden>
+                                <i class="bi bi-plus-lg"></i>
+                                Add Employment
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="previous-employment-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Organization</th>
+                                        <th>Designation</th>
+                                        <th>Company Product</th>
+                                        <th>Years Of Experience</th>
+                                        <th>CTC</th>
+                                        <th>Resign Reason</th>
+                                        <th>From Year</th>
+                                        <th>To Year</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="previousEmploymentTableBody">
+
+                                    <tr>
+                                        <td>ASAR IT Technologies Private Limited</td>
+                                        <td>Software engineer</td>
+                                        <td>Service based company</td>
+                                        <td>2 years</td>
+                                        <td>144000</td>
+                                        <td>work pressure and no hike</td>
+                                        <td>2024</td>
+                                        <td>2026</td>
+                                        <td></td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <div class="company-profile-footer">
+
+                        <span>
+                            <i class="bi bi-briefcase"></i>
+                            Previous employment information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="previousEmploymentCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="previousEmploymentSaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            @* personal details *@
+
+            <section class="profile-tab-content"
+                     data-profile-content="personal">
+
+                <div class="company-profile-card personal-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-person-vcard"></i>
+                                Personal Details
+                            </h3>
+                            <p>Employee permanent and present address information</p>
+                        </div>
+
+                        <button type="button"
+                                class="statutory-edit-icon"
+                                id="personalEditBtn"
+                                title="Edit Personal Details">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="personal-address-body">
+
+                        <div class="personal-address-column">
+
+                            <h4 class="permanent-address-title">
+                                Permanent Address
+                            </h4>
+
+                            <div class="personal-address-field">
+                                <label>Do.No/Street</label>
+                                <input type="text"
+                                       data-personal-field="PermanentStreet"
+                                       value="5/149, Kota Verdi, Nandavaram village, Kurnool dist"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>State</label>
+                                <input type="text"
+                                       data-personal-field="PermanentState"
+                                       value="Andhra Pradesh"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>District</label>
+                                <input type="text"
+                                       data-personal-field="PermanentDistrict"
+                                       value="Kurnool"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>Mandal</label>
+                                <input type="text"
+                                       data-personal-field="PermanentMandal"
+                                       value="Nandavaram"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>Village</label>
+                                <input type="text"
+                                       data-personal-field="PermanentVillage"
+                                       value="Nandavaram"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>Pincode</label>
+                                <input type="text"
+                                       inputmode="numeric"
+                                       maxlength="6"
+                                       data-personal-field="PermanentPincode"
+                                       value="518343"
+                                       disabled />
+                            </div>
+
+                        </div>
+
+                        <div class="personal-address-column">
+
+                            <h4 class="present-address-title">
+                                Present Address
+                            </h4>
+
+                            <div class="personal-address-field">
+                                <label>Do.No/Street</label>
+                                <input type="text"
+                                       data-personal-field="PresentStreet"
+                                       value="19/3/2-B5 2nd floor, Telugu nagar, Renigunta road back side road of Kala jal"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>State</label>
+                                <input type="text"
+                                       data-personal-field="PresentState"
+                                       value="Andhra Pradesh"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>District</label>
+                                <input type="text"
+                                       data-personal-field="PresentDistrict"
+                                       value="Tirupati"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>Mandal</label>
+                                <input type="text"
+                                       data-personal-field="PresentMandal"
+                                       value="Tirupati (Urban)"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>City/Village</label>
+                                <input type="text"
+                                       data-personal-field="PresentVillage"
+                                       value="Tirupati (Nma) (Ct)"
+                                       disabled />
+                            </div>
+
+                            <div class="personal-address-field">
+                                <label>Pincode</label>
+                                <input type="text"
+                                       inputmode="numeric"
+                                       maxlength="6"
+                                       data-personal-field="PresentPincode"
+                                       value="517501"
+                                       disabled />
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="company-profile-footer">
+
+                        <span>
+                            <i class="bi bi-geo-alt"></i>
+                            Employee address information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="personalCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="personalSaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            @* family details *@
+
+            <section class="profile-tab-content"
+                     data-profile-content="family">
+
+                <div class="company-profile-card family-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-people"></i>
+                                Family Details
+                            </h3>
+                            <p>Employee family member information</p>
+                        </div>
+
+                        <button type="button"
+                                class="statutory-edit-icon"
+                                id="familyEditBtn"
+                                title="Edit Family Details">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="family-table-wrapper">
+
+                        <div class="family-toolbar">
+                            <span id="familyRecordCount">3 family members</span>
+
+                            <button type="button"
+                                    class="academic-add-btn"
+                                    id="familyAddBtn"
+                                    hidden>
+                                <i class="bi bi-plus-lg"></i>
+                                Add Family Member
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="family-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Relationship</th>
+                                        <th>AadharNo</th>
+                                        <th>Date Of Birth</th>
+                                        <th>Phone Number</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="familyTableBody">
+
+                                    <tr>
+                                        <td>Family Member 1</td>
+                                        <td>Brother</td>
+                                        <td>XXXX XXXX XXXX</td>
+                                        <td>DD/MM/YYYY</td>
+                                        <td>XXXXXXXXXX</td>
+                                        <td></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Family Member 2</td>
+                                        <td>Father</td>
+                                        <td>XXXX XXXX XXXX</td>
+                                        <td>DD/MM/YYYY</td>
+                                        <td>XXXXXXXXXX</td>
+                                        <td></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Family Member 3</td>
+                                        <td>Mother</td>
+                                        <td>XXXX XXXX XXXX</td>
+                                        <td>DD/MM/YYYY</td>
+                                        <td>XXXXXXXXXX</td>
+                                        <td></td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <div class="company-profile-footer">
+
+                        <span>
+                            <i class="bi bi-people"></i>
+                            Employee family information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="familyCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="familySaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            @* HQ Data *@
+
+            <section class="profile-tab-content"
+                     data-profile-content="hq">
+
+                <div class="company-profile-card hq-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-building-gear"></i>
+                                HQ Data
+                            </h3>
+                        </div>
+
+                        <button type="button"
+                                class="statutory-edit-icon"
+                                id="hqEditBtn"
+                                title="Edit HQ Data">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="hq-profile-body">
+
+                        <div class="hq-fields">
+
+                            <div class="hq-field">
+                                <label>Seniority</label>
+                                <input type="text" data-hq-field="Seniority" value="240" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Dept Code</label>
+                                <input type="text" data-hq-field="DeptCode" value="1239" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Pay Roll Amount</label>
+                                <input type="text" data-hq-field="PayRollAmount" value="" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Base Amount</label>
+                                <input type="text" data-hq-field="BaseAmount" value="" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Eat Amount</label>
+                                <input type="text" data-hq-field="EatAmount" value="" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Technic Amount</label>
+                                <input type="text" data-hq-field="TechnicAmount" value="" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Manage Amount</label>
+                                <input type="text" data-hq-field="ManageAmount" value="" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Present Amount</label>
+                                <input type="text" data-hq-field="PresentAmount" value="" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Duty Amount</label>
+                                <input type="text" data-hq-field="DutyAmount" value="" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Other Amount</label>
+                                <input type="text" data-hq-field="OtherAmount" value="" disabled />
+                            </div>
+
+                            <div class="hq-field">
+                                <label>Overhour Amount</label>
+                                <input type="text" data-hq-field="OverhourAmount" value="" disabled />
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="company-profile-footer">
+
+                        <span>
+                            <i class="bi bi-building-gear"></i>
+                            Employee HQ information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="hqCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="hqSaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            @* Department details *@
+
+            <section class="profile-tab-content"
+                     data-profile-content="department">
+
+                <div class="company-profile-card department-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-diagram-3"></i>
+                                Department
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="department-table-wrapper">
+
+                        <div class="table-responsive">
+
+                            <table class="department-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>DEPT_CD</th>
+                                        <th>DEPT_NAME</th>
+                                        <th>Manager Name</th>
+                                        <th>Manager Id</th>
+                                        <th>LEVEL</th>
+                                        <th>PROFIT_CD</th>
+                                        <th>DEPT_UP</th>
+                                        <th>EXP_KIND</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>1239</td>
+                                        <td>CEBG-Cable-India SBU-EE-Networ</td>
+                                        <td>R SATHEESH</td>
+                                        <td>2063340</td>
+                                        <td>6</td>
+                                        <td>AA</td>
+                                        <td>1442</td>
+                                        <td>8</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>1442</td>
+                                        <td>CEBG-Cable-India SBU-EE</td>
+                                        <td>KATIKALA HARISH</td>
+                                        <td>2062873</td>
+                                        <td>4</td>
+                                        <td>AA</td>
+                                        <td>1220</td>
+                                        <td>8</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>1220</td>
+                                        <td>CEBG-Cable-India SBU</td>
+                                        <td>朱敏霞</td>
+                                        <td>5153</td>
+                                        <td>3</td>
+                                        <td>AA</td>
+                                        <td>6447</td>
+                                        <td>5</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>6447</td>
+                                        <td>组件-缆装产品事业处</td>
+                                        <td>郭守喜</td>
+                                        <td>8520</td>
+                                        <td>2</td>
+                                        <td>AE</td>
+                                        <td>3906</td>
+                                        <td>7</td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            @* license details *@
+
+            <section class="profile-tab-content"
+                     data-profile-content="license">
+
+                <div class="company-profile-card license-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-award"></i>
+                                License
+                            </h3>
+                            <p>Employee license information</p>
+                        </div>
+
+                        <button type="button"
+                                class="statutory-edit-icon"
+                                id="licenseEditBtn"
+                                title="Edit License Details">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="license-table-wrapper">
+
+                        <div class="license-toolbar">
+                            <span id="licenseRecordCount">0 license records</span>
+
+                            <button type="button"
+                                    class="academic-add-btn"
+                                    id="licenseAddBtn"
+                                    hidden>
+                                <i class="bi bi-plus-lg"></i>
+                                Add License
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="license-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>LicenseName</th>
+                                        <th>IssueDate</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="licenseTableBody">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <div class="company-profile-footer">
+
+                        <span>
+                            <i class="bi bi-award"></i>
+                            Employee license information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="licenseCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="licenseSaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <section class="profile-tab-content"
+                     data-profile-content="others">
+
+                <div class="company-profile-card others-profile-card">
+
+                    <div class="company-profile-header">
+                        <div>
+                            <h3>
+                                <i class="bi bi-person-lines-fill"></i>
+                                Others
+                            </h3>
+                        </div>
+
+                        <button type="button"
+                                class="statutory-edit-icon"
+                                id="othersEditBtn"
+                                title="Edit Other Details">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </div>
+
+                    <div class="others-profile-body">
+
+                        <div class="others-field">
+
+                            <label>Languages Known</label>
+
+                            <div class="others-tag-box" id="languageTagBox">
+                                <div class="others-tags" id="languageTags"></div>
+
+                                <input type="text"
+                                       class="others-tag-input"
+                                       id="languageInput"
+                                       placeholder="Add language"
+                                       disabled />
+                            </div>
+
+                        </div>
+
+                        <div class="others-field">
+
+                            <label>Vehicles Can Drive</label>
+
+                            <div class="others-tag-box" id="vehicleTagBox">
+                                <div class="others-tags" id="vehicleTags"></div>
+
+                                <input type="text"
+                                       class="others-tag-input"
+                                       id="vehicleInput"
+                                       placeholder="Add vehicle"
+                                       disabled />
+                            </div>
+
+                        </div>
+
+                        <div class="others-field">
+
+                            <label>Blood Group</label>
+
+                            <select id="othersBloodGroup" disabled>
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+
+                        </div>
+
+                        <div class="others-field">
+
+                            <label>Official Mobile</label>
+
+                            <input type="tel"
+                                   id="othersOfficialMobile"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   placeholder="Enter official mobile number"
+                                   disabled />
+
+                        </div>
+
+                        <div class="others-field">
+
+                            <label>Alternate Mobile No</label>
+
+                            <input type="tel"
+                                   id="othersAlternateMobile"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   placeholder="Enter alternate mobile number"
+                                   disabled />
+
+                        </div>
+
+                        <div class="others-field">
+
+                            <label>Date of Birth</label>
+
+                            <input type="date"
+                                   id="othersDateOfBirth"
+                                   disabled />
+
+                        </div>
+
+                        <div class="others-field">
+
+                            <label>Marital Status</label>
+
+                            <div class="others-radio-group">
+
+                                <label>
+                                    <input type="radio"
+                                           name="othersMaritalStatus"
+                                           value="Married"
+                                           disabled />
+                                    Married
+                                </label>
+
+                                <label>
+                                    <input type="radio"
+                                           name="othersMaritalStatus"
+                                           value="UnMarried"
+                                           disabled />
+                                    UnMarried
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                        <div class="others-field">
+
+                            <label>Interest</label>
+
+                            <input type="text"
+                                   id="othersInterest"
+                                   placeholder="Enter your interests"
+                                   disabled />
+
+                        </div>
+
+                    </div>
+
+                    <div class="company-profile-footer">
+
+                        <span>
+                            <i class="bi bi-person-lines-fill"></i>
+                            Additional employee information
+                        </span>
+
+                        <div class="company-action-buttons">
+
+                            <button type="button"
+                                    class="company-btn company-btn-cancel"
+                                    id="othersCancelBtn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                            <button type="button"
+                                    class="company-btn company-btn-save"
+                                    id="othersSaveBtn"
+                                    hidden>
+                                <i class="bi bi-check-lg"></i>
+                                Save
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const contents = document.querySelectorAll(".profile-tab-content");
+            const requestedSection = new URLSearchParams(window.location.search).get("section");
+            const validSections = [
+                "company",
+                "statutory",
+                "bank",
+                "academic",
+                "documents",
+                "previous-employment",
+                "personal",
+                "family",
+                "hq",
+                "department",
+                "license",
+                "others"
+            ];
+
+            const activeSection = validSections.includes(requestedSection)
+                ? requestedSection
+                : "company";
+
+            contents.forEach(function (content) {
+                content.classList.toggle(
+                    "active",
+                    content.getAttribute("data-profile-content") === activeSection
+                );
+            });
+
+            const activeLink = document.querySelector(
+                '[data-submenu="profile"] a[href*="section=' + activeSection + '"]'
+            );
+
+            if (activeLink) {
+                activeLink.classList.add("active");
+            }
+        });
+
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "companyProfile_" + employeeId;
+
+            const fields = document.querySelectorAll("[data-company-field]");
+            const editBtn = document.getElementById("companyEditBtn");
+            const saveBtn = document.getElementById("companySaveBtn");
+            const cancelBtn = document.getElementById("companyCancelBtn");
+
+            const photoInput = document.getElementById("companyPhotoInput");
+            const photoButton = document.getElementById("companyPhotoButton");
+            const photo = document.getElementById("companyEmployeePhoto");
+            const fallback = document.getElementById("companyPhotoFallback");
+            const employeeName = document.getElementById("companyEmployeeName");
+
+            if (!editBtn || !saveBtn || !cancelBtn) return;
+
+            let originalData = {};
+            let originalPhoto = "";
+            let currentPhoto = "";
+            let isEditing = false;
+
+            function getFieldData() {
+                const data = {};
+
+                fields.forEach(function (field) {
+                    data[field.dataset.companyField] = field.value;
+                });
+
+                return data;
+            }
+
+            function setFieldData(data) {
+                fields.forEach(function (field) {
+                    const key = field.dataset.companyField;
+
+                    if (data[key] !== undefined) {
+                        field.value = data[key];
+                    }
+                });
+
+                updateEmployeeName();
+            }
+
+            function updateEmployeeName() {
+                const nameField = document.querySelector(
+                    '[data-company-field="EmployeeName"]'
+                );
+
+                if (nameField) {
+                    employeeName.textContent = nameField.value || employeeId;
+                }
+            }
+
+            function setPhoto(source) {
+                if (source) {
+                    photo.src = source;
+                    photo.hidden = false;
+                    fallback.style.display = "none";
+                } else {
+                    photo.removeAttribute("src");
+                    photo.hidden = true;
+                    fallback.style.display = "flex";
+                }
+            }
+
+            function setEditMode(enabled) {
+                isEditing = enabled;
+
+                fields.forEach(function (field) {
+                    field.disabled = !enabled;
+                });
+
+                photoInput.disabled = !enabled;
+                photoButton.disabled = !enabled;
+
+                editBtn.hidden = enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+            }
+
+            function loadSavedData() {
+                try {
+                    const saved = localStorage.getItem(storageKey);
+
+                    if (!saved) return;
+
+                    const data = JSON.parse(saved);
+
+                    if (data.fields) {
+                        setFieldData(data.fields);
+                    }
+
+                    if (data.photo) {
+                        currentPhoto = data.photo;
+                        setPhoto(currentPhoto);
+                    }
+
+                } catch (error) {
+                    console.error("Unable to load company profile data:", error);
+                }
+            }
+
+            editBtn.addEventListener("click", function () {
+
+                originalData = getFieldData();
+                originalPhoto = currentPhoto;
+
+                setEditMode(true);
+            });
+
+            photoButton.addEventListener("click", function () {
+                if (isEditing) {
+                    photoInput.click();
+                }
+            });
+
+            photoInput.addEventListener("change", function () {
+
+                const file = this.files[0];
+
+                if (!file) return;
+
+                const allowedTypes = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+                    alert("Please select a JPG, PNG or WEBP image.");
+                    this.value = "";
+                    return;
+                }
+
+                if (file.size > 1.5 * 1024 * 1024) {
+                    alert("Please select an image smaller than 1.5 MB.");
+                    this.value = "";
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = function (event) {
+                    currentPhoto = event.target.result;
+                    setPhoto(currentPhoto);
+                };
+
+                reader.readAsDataURL(file);
+            });
+
+            fields.forEach(function (field) {
+                field.addEventListener("input", updateEmployeeName);
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                const data = {
+                    fields: getFieldData(),
+                    photo: currentPhoto
+                };
+
+                try {
+                    localStorage.setItem(storageKey, JSON.stringify(data));
+
+                    updateEmployeeName();
+                    setEditMode(false);
+
+                    originalData = getFieldData();
+                    originalPhoto = currentPhoto;
+
+                    alert("Company Details saved successfully in this browser.");
+
+                } catch (error) {
+                    alert("Unable to save. Browser storage may be full.");
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+
+                setFieldData(originalData);
+
+                currentPhoto = originalPhoto;
+                setPhoto(currentPhoto);
+
+                photoInput.value = "";
+
+                setEditMode(false);
+            });
+
+            loadSavedData();
+            setEditMode(false);
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "statutoryProfile_" + employeeId;
+
+            const fields = document.querySelectorAll("[data-statutory-field]");
+
+            const editBtn = document.getElementById("statutoryEditBtn");
+            const saveBtn = document.getElementById("statutorySaveBtn");
+            const cancelBtn = document.getElementById("statutoryCancelBtn");
+
+            if (!editBtn || !saveBtn || !cancelBtn) return;
+
+            let originalData = {};
+
+            function getData() {
+                const data = {};
+
+                fields.forEach(function (field) {
+                    data[field.dataset.statutoryField] = field.value;
+                });
+
+                return data;
+            }
+
+            function setData(data) {
+                fields.forEach(function (field) {
+                    const key = field.dataset.statutoryField;
+
+                    if (data[key] !== undefined) {
+                        field.value = data[key];
+                    }
+                });
+            }
+
+            function setEditMode(enabled) {
+
+                fields.forEach(function (field) {
+                    field.disabled = !enabled;
+                });
+
+                editBtn.hidden = enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+            }
+
+            function loadSavedData() {
+
+                try {
+                    const saved = localStorage.getItem(storageKey);
+
+                    if (saved) {
+                        setData(JSON.parse(saved));
+                    }
+
+                } catch (error) {
+                    console.error("Unable to load statutory details:", error);
+                }
+            }
+
+            editBtn.addEventListener("click", function () {
+
+                originalData = getData();
+
+                setEditMode(true);
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                try {
+
+                    localStorage.setItem(
+                        storageKey,
+                        JSON.stringify(getData())
+                    );
+
+                    originalData = getData();
+
+                    setEditMode(false);
+
+                    alert("Statutory Details saved successfully in this browser.");
+
+                } catch (error) {
+
+                    alert("Unable to save statutory details. Browser storage may be full.");
+
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+
+                setData(originalData);
+
+                setEditMode(false);
+            });
+
+            loadSavedData();
+
+            setEditMode(false);
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "bankProfile_" + employeeId;
+
+            const fields = document.querySelectorAll("[data-bank-field]");
+
+            const editBtn = document.getElementById("bankEditBtn");
+            const saveBtn = document.getElementById("bankSaveBtn");
+            const cancelBtn = document.getElementById("bankCancelBtn");
+
+            if (!editBtn || !saveBtn || !cancelBtn) return;
+
+            let originalData = {};
+
+            function getData() {
+                const data = {};
+
+                fields.forEach(function (field) {
+                    data[field.dataset.bankField] = field.value;
+                });
+
+                return data;
+            }
+
+            function setData(data) {
+                fields.forEach(function (field) {
+                    const key = field.dataset.bankField;
+
+                    if (data[key] !== undefined) {
+                        field.value = data[key];
+                    }
+                });
+            }
+
+            function setEditMode(enabled) {
+
+                fields.forEach(function (field) {
+                    field.disabled = !enabled;
+                });
+
+                editBtn.hidden = enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+            }
+
+            function loadSavedData() {
+                try {
+                    const saved = localStorage.getItem(storageKey);
+
+                    if (saved) {
+                        setData(JSON.parse(saved));
+                    }
+                } catch (error) {
+                    console.error("Unable to load bank details:", error);
+                }
+            }
+
+            editBtn.addEventListener("click", function () {
+                originalData = getData();
+                setEditMode(true);
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                try {
+                    localStorage.setItem(
+                        storageKey,
+                        JSON.stringify(getData())
+                    );
+
+                    originalData = getData();
+                    setEditMode(false);
+
+                    alert("Bank Details saved successfully in this browser.");
+
+                } catch (error) {
+                    alert("Unable to save bank details.");
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+                setData(originalData);
+                setEditMode(false);
+            });
+
+            loadSavedData();
+            setEditMode(false);
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "academicProfile_" + employeeId;
+
+            const tableBody = document.getElementById("academicTableBody");
+            const editBtn = document.getElementById("academicEditBtn");
+            const addBtn = document.getElementById("academicAddBtn");
+            const saveBtn = document.getElementById("academicSaveBtn");
+            const cancelBtn = document.getElementById("academicCancelBtn");
+            const countLabel = document.getElementById("academicRecordCount");
+
+            if (!tableBody || !editBtn || !addBtn || !saveBtn || !cancelBtn) return;
+
+            const initialData = [
+                {
+                    education: "Graduation",
+                    course: "BTECH",
+                    college: "G pulla reddy engineering college",
+                    university: "Jawaharlal Nehru Technological University",
+                    from: "2019",
+                    to: "2023",
+                    percentage: "70"
+                },
+                {
+                    education: "Secondary",
+                    course: "MPC",
+                    college: "Sri Chaitanya junior college",
+                    university: "Sri Chaitanya junior college",
+                    from: "2017",
+                    to: "2019",
+                    percentage: "91"
+                },
+                {
+                    education: "SSC",
+                    course: "10",
+                    college: "Ravindra Bharathi high school",
+                    university: "Ravindra Bharathi high school",
+                    from: "2016",
+                    to: "2017",
+                    percentage: "90"
+                }
+            ];
+
+            const columns = [
+                "education",
+                "course",
+                "college",
+                "university",
+                "from",
+                "to",
+                "percentage"
+            ];
+
+            let records = [];
+            let originalRecords = [];
+            let isEditing = false;
+
+            function escapeHtml(value) {
+                return String(value ?? "").replace(/[&<>"']/g, function (char) {
+                    return {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    }[char];
+                });
+            }
+
+            function updateCount() {
+                countLabel.textContent =
+                    records.length + (records.length === 1 ? " qualification" : " qualifications");
+            }
+
+            function renderTable() {
+
+                tableBody.innerHTML = "";
+
+                records.forEach(function (record, index) {
+
+                    const row = document.createElement("tr");
+
+                    if (isEditing) {
+
+                        columns.forEach(function (column) {
+
+                            const cell = document.createElement("td");
+
+                            cell.innerHTML =
+                                '<input type="text" data-row="' + index +
+                                '" data-column="' + column +
+                                '" value="' + escapeHtml(record[column]) + '">';
+
+                            row.appendChild(cell);
+                        });
+
+                        const actionCell = document.createElement("td");
+
+                        actionCell.innerHTML =
+                            '<div class="academic-row-actions">' +
+                            '<button type="button" class="academic-row-delete" ' +
+                            'data-delete-row="' + index + '" title="Delete">' +
+                            '<i class="bi bi-trash"></i></button>' +
+                            '</div>';
+
+                        row.appendChild(actionCell);
+
+                    } else {
+
+                        columns.forEach(function (column) {
+
+                            const cell = document.createElement("td");
+                            cell.textContent = record[column] || "-";
+                            row.appendChild(cell);
+
+                        });
+
+                        const actionCell = document.createElement("td");
+                        actionCell.textContent = "-";
+                        row.appendChild(actionCell);
+                    }
+
+                    tableBody.appendChild(row);
+                });
+
+                updateCount();
+            }
+
+            function setEditMode(enabled) {
+
+                isEditing = enabled;
+
+                editBtn.hidden = enabled;
+                addBtn.hidden = !enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+
+                renderTable();
+            }
+
+            function collectInputs() {
+
+                document.querySelectorAll(
+                    "#academicTableBody input[data-row]"
+                ).forEach(function (input) {
+
+                    const index = Number(input.dataset.row);
+                    const column = input.dataset.column;
+
+                    if (records[index]) {
+                        records[index][column] = input.value.trim();
+                    }
+
+                });
+            }
+
+            function loadSavedData() {
+
+                try {
+
+                    const saved = localStorage.getItem(storageKey);
+
+                    records = saved ? JSON.parse(saved) : initialData.map(x => ({ ...x }));
+
+                    if (!Array.isArray(records)) {
+                        records = initialData.map(x => ({ ...x }));
+                    }
+
+                } catch (error) {
+
+                    records = initialData.map(x => ({ ...x }));
+                    console.error("Unable to load academic details:", error);
+                }
+
+                renderTable();
+            }
+
+            editBtn.addEventListener("click", function () {
+
+                originalRecords = records.map(x => ({ ...x }));
+
+                setEditMode(true);
+            });
+
+            addBtn.addEventListener("click", function () {
+
+                collectInputs();
+
+                records.push({
+                    education: "",
+                    course: "",
+                    college: "",
+                    university: "",
+                    from: "",
+                    to: "",
+                    percentage: ""
+                });
+
+                renderTable();
+            });
+
+            tableBody.addEventListener("click", function (event) {
+
+                const deleteButton = event.target.closest("[data-delete-row]");
+
+                if (!deleteButton || !isEditing) return;
+
+                const index = Number(deleteButton.dataset.deleteRow);
+
+                collectInputs();
+
+                records.splice(index, 1);
+
+                renderTable();
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                collectInputs();
+
+                const invalidRecord = records.some(function (record) {
+                    return !record.education ||
+                           !record.course ||
+                           !record.college ||
+                           !record.university ||
+                           !record.from ||
+                           !record.to ||
+                           !record.percentage;
+                });
+
+                if (invalidRecord) {
+                    alert("Please complete all fields in every qualification row.");
+                    return;
+                }
+
+                const invalidYears = records.some(function (record) {
+                    const from = Number(record.from);
+                    const to = Number(record.to);
+
+                    return !Number.isInteger(from) ||
+                           !Number.isInteger(to) ||
+                           from < 1900 ||
+                           to < from ||
+                           to > 2100;
+                });
+
+                if (invalidYears) {
+                    alert("Please enter valid From and To years.");
+                    return;
+                }
+
+                const invalidPercentage = records.some(function (record) {
+                    const percentage = Number(record.percentage);
+
+                    return !Number.isFinite(percentage) ||
+                           percentage < 0 ||
+                           percentage > 100;
+                });
+
+                if (invalidPercentage) {
+                    alert("Percentage must be between 0 and 100.");
+                    return;
+                }
+
+                try {
+
+                    localStorage.setItem(storageKey, JSON.stringify(records));
+
+                    originalRecords = records.map(x => ({ ...x }));
+
+                    setEditMode(false);
+
+                    alert("Academic Qualification saved successfully in this browser.");
+
+                } catch (error) {
+
+                    alert("Unable to save academic details. Browser storage may be full.");
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+
+                records = originalRecords.map(x => ({ ...x }));
+
+                setEditMode(false);
+            });
+
+            loadSavedData();
+            setEditMode(false);
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "previousEmployment_" + employeeId;
+
+            const tableBody = document.getElementById("previousEmploymentTableBody");
+            const editBtn = document.getElementById("previousEmploymentEditBtn");
+            const addBtn = document.getElementById("previousEmploymentAddBtn");
+            const saveBtn = document.getElementById("previousEmploymentSaveBtn");
+            const cancelBtn = document.getElementById("previousEmploymentCancelBtn");
+            const countLabel = document.getElementById("previousEmploymentCount");
+
+            if (!tableBody || !editBtn || !addBtn || !saveBtn || !cancelBtn) return;
+
+            const initialData = [
+                {
+                    organization: "ASAR IT Technologies Private Limited",
+                    designation: "Software engineer",
+                    companyProduct: "Service based company",
+                    experience: "2 years",
+                    ctc: "144000",
+                    resignReason: "work pressure and no hike",
+                    fromYear: "2024",
+                    toYear: "2026"
+                }
+            ];
+
+            const columns = [
+                "organization",
+                "designation",
+                "companyProduct",
+                "experience",
+                "ctc",
+                "resignReason",
+                "fromYear",
+                "toYear"
+            ];
+
+            let records = [];
+            let originalRecords = [];
+            let isEditing = false;
+
+            function escapeHtml(value) {
+                return String(value ?? "").replace(/[&<>"']/g, function (char) {
+                    return {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    }[char];
+                });
+            }
+
+            function collectInputs() {
+
+                tableBody.querySelectorAll("input[data-row]").forEach(function (input) {
+
+                    const index = Number(input.dataset.row);
+                    const column = input.dataset.column;
+
+                    if (records[index]) {
+                        records[index][column] = input.value.trim();
+                    }
+                });
+            }
+
+            function updateCount() {
+                countLabel.textContent =
+                    records.length +
+                    (records.length === 1 ? " employment record" : " employment records");
+            }
+
+            function renderTable() {
+
+                tableBody.innerHTML = "";
+
+                records.forEach(function (record, index) {
+
+                    const row = document.createElement("tr");
+
+                    columns.forEach(function (column) {
+
+                        const cell = document.createElement("td");
+
+                        if (isEditing) {
+
+                            cell.innerHTML =
+                                '<input type="text" data-row="' + index +
+                                '" data-column="' + column +
+                                '" value="' + escapeHtml(record[column]) + '">';
+
+                        } else {
+
+                            cell.textContent = record[column] || "-";
+                        }
+
+                        row.appendChild(cell);
+                    });
+
+                    const actionCell = document.createElement("td");
+
+                    if (isEditing) {
+
+                        actionCell.innerHTML =
+                            '<div class="employment-actions">' +
+                            '<button type="button" class="employment-delete" ' +
+                            'data-delete-row="' + index + '" title="Delete">' +
+                            '<i class="bi bi-trash"></i>' +
+                            '</button></div>';
+
+                    } else {
+                        actionCell.textContent = "-";
+                    }
+
+                    row.appendChild(actionCell);
+                    tableBody.appendChild(row);
+                });
+
+                updateCount();
+            }
+
+            function setEditMode(enabled) {
+
+                isEditing = enabled;
+
+                editBtn.hidden = enabled;
+                addBtn.hidden = !enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+
+                renderTable();
+            }
+
+            function loadSavedData() {
+
+                try {
+
+                    const saved = localStorage.getItem(storageKey);
+
+                    records = saved ? JSON.parse(saved) : initialData.map(x => ({ ...x }));
+
+                    if (!Array.isArray(records)) {
+                        records = initialData.map(x => ({ ...x }));
+                    }
+
+                } catch (error) {
+
+                    records = initialData.map(x => ({ ...x }));
+                    console.error("Unable to load previous employment:", error);
+                }
+
+                renderTable();
+            }
+
+            editBtn.addEventListener("click", function () {
+
+                originalRecords = records.map(x => ({ ...x }));
+
+                setEditMode(true);
+            });
+
+            addBtn.addEventListener("click", function () {
+
+                collectInputs();
+
+                records.push({
+                    organization: "",
+                    designation: "",
+                    companyProduct: "",
+                    experience: "",
+                    ctc: "",
+                    resignReason: "",
+                    fromYear: "",
+                    toYear: ""
+                });
+
+                renderTable();
+            });
+
+            tableBody.addEventListener("click", function (event) {
+
+                const deleteButton = event.target.closest("[data-delete-row]");
+
+                if (!deleteButton || !isEditing) return;
+
+                const index = Number(deleteButton.dataset.deleteRow);
+
+                collectInputs();
+
+                records.splice(index, 1);
+
+                renderTable();
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                collectInputs();
+
+                const invalid = records.some(function (record) {
+                    return columns.some(function (column) {
+                        return !String(record[column] ?? "").trim();
+                    });
+                });
+
+                if (invalid) {
+                    alert("Please fill in all fields in every employment record.");
+                    return;
+                }
+
+                const invalidYears = records.some(function (record) {
+
+                    const from = Number(record.fromYear);
+                    const to = Number(record.toYear);
+
+                    return !Number.isInteger(from) ||
+                           !Number.isInteger(to) ||
+                           from < 1900 ||
+                           to < from ||
+                           to > 2100;
+                });
+
+                if (invalidYears) {
+                    alert("Please enter valid From Year and To Year.");
+                    return;
+                }
+
+                const invalidCTC = records.some(function (record) {
+                    return !Number.isFinite(Number(record.ctc)) ||
+                           Number(record.ctc) < 0;
+                });
+
+                if (invalidCTC) {
+                    alert("Please enter a valid CTC amount.");
+                    return;
+                }
+
+                try {
+
+                    localStorage.setItem(storageKey, JSON.stringify(records));
+
+                    originalRecords = records.map(x => ({ ...x }));
+
+                    setEditMode(false);
+
+                    alert("Previous Employment saved successfully in this browser.");
+
+                } catch (error) {
+
+                    alert("Unable to save previous employment details.");
+
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+
+                records = originalRecords.map(x => ({ ...x }));
+
+                setEditMode(false);
+            });
+
+            loadSavedData();
+            setEditMode(false);
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "personalAddress_" + employeeId;
+
+            const fields = document.querySelectorAll("[data-personal-field]");
+
+            const editBtn = document.getElementById("personalEditBtn");
+            const saveBtn = document.getElementById("personalSaveBtn");
+            const cancelBtn = document.getElementById("personalCancelBtn");
+
+            if (!editBtn || !saveBtn || !cancelBtn) return;
+
+            let originalData = {};
+
+            function getData() {
+
+                const data = {};
+
+                fields.forEach(function (field) {
+                    data[field.dataset.personalField] = field.value;
+                });
+
+                return data;
+            }
+
+            function setData(data) {
+
+                fields.forEach(function (field) {
+
+                    const key = field.dataset.personalField;
+
+                    if (data[key] !== undefined) {
+                        field.value = data[key];
+                    }
+
+                });
+            }
+
+            function setEditMode(enabled) {
+
+                fields.forEach(function (field) {
+                    field.disabled = !enabled;
+                });
+
+                editBtn.hidden = enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+            }
+
+            function loadSavedData() {
+
+                try {
+
+                    const saved = localStorage.getItem(storageKey);
+
+                    if (saved) {
+                        setData(JSON.parse(saved));
+                    }
+
+                } catch (error) {
+
+                    console.error("Unable to load personal details:", error);
+                }
+            }
+
+            editBtn.addEventListener("click", function () {
+
+                originalData = getData();
+
+                setEditMode(true);
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                const pincodeFields = [
+                    "PermanentPincode",
+                    "PresentPincode"
+                ];
+
+                for (const key of pincodeFields) {
+
+                    const field = document.querySelector(
+                        '[data-personal-field="' + key + '"]'
+                    );
+
+                    if (field.value.trim() &&
+                        !/^\d{6}$/.test(field.value.trim())) {
+
+                        alert("Please enter a valid 6-digit pincode.");
+                        field.focus();
+                        return;
+                    }
+                }
+
+                try {
+
+                    localStorage.setItem(
+                        storageKey,
+                        JSON.stringify(getData())
+                    );
+
+                    originalData = getData();
+
+                    setEditMode(false);
+
+                    alert("Personal Details saved successfully in this browser.");
+
+                } catch (error) {
+
+                    alert("Unable to save personal details.");
+
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+
+                setData(originalData);
+
+                setEditMode(false);
+            });
+
+            loadSavedData();
+
+            setEditMode(false);
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "familyProfile_" + employeeId;
+
+            const tableBody = document.getElementById("familyTableBody");
+            const editBtn = document.getElementById("familyEditBtn");
+            const addBtn = document.getElementById("familyAddBtn");
+            const saveBtn = document.getElementById("familySaveBtn");
+            const cancelBtn = document.getElementById("familyCancelBtn");
+            const countLabel = document.getElementById("familyRecordCount");
+
+            if (!tableBody || !editBtn || !addBtn || !saveBtn || !cancelBtn) return;
+
+            const initialData = [
+                {
+                    name: "Family Member 1",
+                    relationship: "Brother",
+                    aadhaar: "",
+                    dob: "",
+                    phone: ""
+                },
+                {
+                    name: "Family Member 2",
+                    relationship: "Father",
+                    aadhaar: "",
+                    dob: "",
+                    phone: ""
+                },
+                {
+                    name: "Family Member 3",
+                    relationship: "Mother",
+                    aadhaar: "",
+                    dob: "",
+                    phone: ""
+                }
+            ];
+
+            const columns = [
+                "name",
+                "relationship",
+                "aadhaar",
+                "dob",
+                "phone"
+            ];
+
+            let records = [];
+            let originalRecords = [];
+            let isEditing = false;
+
+            function escapeHtml(value) {
+                return String(value ?? "").replace(/[&<>"']/g, function (char) {
+                    return {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    }[char];
+                });
+            }
+
+            function collectInputs() {
+
+                tableBody.querySelectorAll("input[data-row]").forEach(function (input) {
+
+                    const index = Number(input.dataset.row);
+                    const column = input.dataset.column;
+
+                    if (records[index]) {
+                        records[index][column] = input.value.trim();
+                    }
+                });
+            }
+
+            function updateCount() {
+                countLabel.textContent =
+                    records.length +
+                    (records.length === 1 ? " family member" : " family members");
+            }
+
+            function renderTable() {
+
+                tableBody.innerHTML = "";
+
+                records.forEach(function (record, index) {
+
+                    const row = document.createElement("tr");
+
+                    columns.forEach(function (column) {
+
+                        const cell = document.createElement("td");
+
+                        if (isEditing) {
+
+                            let inputType = "text";
+
+                            if (column === "dob") {
+                                inputType = "date";
+                            }
+
+                            if (column === "phone" || column === "aadhaar") {
+                                inputType = "text";
+                            }
+
+                            cell.innerHTML =
+                                '<input type="' + inputType +
+                                '" data-row="' + index +
+                                '" data-column="' + column +
+                                '" value="' + escapeHtml(record[column]) + '"' +
+                                (column === "phone" ? ' maxlength="10" inputmode="numeric"' : '') +
+                                (column === "aadhaar" ? ' maxlength="12" inputmode="numeric"' : '') +
+                                '>';
+                        } else {
+
+                            if (column === "aadhaar") {
+                                cell.textContent = record[column]
+                                    ? "XXXX XXXX " + record[column].slice(-4)
+                                    : "-";
+                            } else {
+                                cell.textContent = record[column] || "-";
+                            }
+                        }
+
+                        row.appendChild(cell);
+                    });
+
+                    const actionCell = document.createElement("td");
+
+                    if (isEditing) {
+                        actionCell.innerHTML =
+                            '<button type="button" class="family-delete-btn" ' +
+                            'data-delete-row="' + index + '" title="Delete">' +
+                            '<i class="bi bi-trash"></i></button>';
+                    } else {
+                        actionCell.textContent = "-";
+                    }
+
+                    row.appendChild(actionCell);
+                    tableBody.appendChild(row);
+                });
+
+                updateCount();
+            }
+
+            function setEditMode(enabled) {
+
+                isEditing = enabled;
+
+                editBtn.hidden = enabled;
+                addBtn.hidden = !enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+
+                renderTable();
+            }
+
+            function loadSavedData() {
+
+                try {
+
+                    const saved = localStorage.getItem(storageKey);
+
+                    records = saved
+                        ? JSON.parse(saved)
+                        : initialData.map(x => ({ ...x }));
+
+                    if (!Array.isArray(records)) {
+                        records = initialData.map(x => ({ ...x }));
+                    }
+
+                } catch (error) {
+
+                    records = initialData.map(x => ({ ...x }));
+                    console.error("Unable to load family details:", error);
+                }
+
+                renderTable();
+            }
+
+            editBtn.addEventListener("click", function () {
+
+                originalRecords = records.map(x => ({ ...x }));
+
+                setEditMode(true);
+            });
+
+            addBtn.addEventListener("click", function () {
+
+                collectInputs();
+
+                records.push({
+                    name: "",
+                    relationship: "",
+                    aadhaar: "",
+                    dob: "",
+                    phone: ""
+                });
+
+                renderTable();
+            });
+
+            tableBody.addEventListener("click", function (event) {
+
+                const deleteButton = event.target.closest("[data-delete-row]");
+
+                if (!deleteButton || !isEditing) return;
+
+                const index = Number(deleteButton.dataset.deleteRow);
+
+                collectInputs();
+
+                records.splice(index, 1);
+
+                renderTable();
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                collectInputs();
+
+                for (const record of records) {
+
+                    if (!record.name || !record.relationship) {
+                        alert("Please enter the name and relationship for every family member.");
+                        return;
+                    }
+
+                    if (record.phone && !/^\d{10}$/.test(record.phone)) {
+                        alert("Please enter a valid 10-digit phone number.");
+                        return;
+                    }
+
+                    if (record.aadhaar && !/^\d{12}$/.test(record.aadhaar)) {
+                        alert("Please enter a valid 12-digit Aadhaar number.");
+                        return;
+                    }
+                }
+
+                try {
+
+                    localStorage.setItem(storageKey, JSON.stringify(records));
+
+                    originalRecords = records.map(x => ({ ...x }));
+
+                    setEditMode(false);
+
+                    alert("Family Details saved successfully in this browser.");
+
+                } catch (error) {
+
+                    alert("Unable to save family details.");
+
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+
+                records = originalRecords.map(x => ({ ...x }));
+
+                setEditMode(false);
+            });
+
+            loadSavedData();
+            setEditMode(false);
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "hqProfile_" + employeeId;
+
+            const fields = document.querySelectorAll("[data-hq-field]");
+
+            const editBtn = document.getElementById("hqEditBtn");
+            const saveBtn = document.getElementById("hqSaveBtn");
+            const cancelBtn = document.getElementById("hqCancelBtn");
+
+            if (!editBtn || !saveBtn || !cancelBtn) return;
+
+            let originalData = {};
+
+            function getData() {
+
+                const data = {};
+
+                fields.forEach(function (field) {
+                    data[field.dataset.hqField] = field.value;
+                });
+
+                return data;
+            }
+
+            function setData(data) {
+
+                fields.forEach(function (field) {
+
+                    const key = field.dataset.hqField;
+
+                    if (data[key] !== undefined) {
+                        field.value = data[key];
+                    }
+
+                });
+            }
+
+            function setEditMode(enabled) {
+
+                fields.forEach(function (field) {
+                    field.disabled = !enabled;
+                });
+
+                editBtn.hidden = enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+            }
+
+            function loadSavedData() {
+
+                try {
+
+                    const saved = localStorage.getItem(storageKey);
+
+                    if (saved) {
+                        setData(JSON.parse(saved));
+                    }
+
+                } catch (error) {
+
+                    console.error("Unable to load HQ Data:", error);
+                }
+            }
+
+            editBtn.addEventListener("click", function () {
+
+                originalData = getData();
+
+                setEditMode(true);
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                try {
+
+                    localStorage.setItem(
+                        storageKey,
+                        JSON.stringify(getData())
+                    );
+
+                    originalData = getData();
+
+                    setEditMode(false);
+
+                    alert("HQ Data saved successfully in this browser.");
+
+                } catch (error) {
+
+                    alert("Unable to save HQ Data.");
+
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+
+                setData(originalData);
+
+                setEditMode(false);
+            });
+
+            loadSavedData();
+
+            setEditMode(false);
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "licenseProfile_" + employeeId;
+
+            const tableBody = document.getElementById("licenseTableBody");
+            const editBtn = document.getElementById("licenseEditBtn");
+            const addBtn = document.getElementById("licenseAddBtn");
+            const saveBtn = document.getElementById("licenseSaveBtn");
+            const cancelBtn = document.getElementById("licenseCancelBtn");
+            const countLabel = document.getElementById("licenseRecordCount");
+
+            if (!tableBody || !editBtn || !addBtn || !saveBtn || !cancelBtn) return;
+
+            let records = [];
+            let originalRecords = [];
+            let isEditing = false;
+
+            function escapeHtml(value) {
+                return String(value ?? "").replace(/[&<>"']/g, function (char) {
+                    return {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    }[char];
+                });
+            }
+
+            function collectInputs() {
+
+                tableBody.querySelectorAll("input[data-row]").forEach(function (input) {
+
+                    const index = Number(input.dataset.row);
+                    const column = input.dataset.column;
+
+                    if (records[index]) {
+                        records[index][column] = input.value;
+                    }
+                });
+            }
+
+            function updateCount() {
+                countLabel.textContent =
+                    records.length +
+                    (records.length === 1 ? " license record" : " license records");
+            }
+
+            function renderTable() {
+
+                tableBody.innerHTML = "";
+
+                records.forEach(function (record, index) {
+
+                    const row = document.createElement("tr");
+
+                    if (isEditing) {
+
+                        row.innerHTML =
+                            '<td><input type="text" data-row="' + index +
+                            '" data-column="licenseName" value="' +
+                            escapeHtml(record.licenseName) +
+                            '" placeholder="Enter license name"></td>' +
+
+                            '<td><input type="date" data-row="' + index +
+                            '" data-column="issueDate" value="' +
+                            escapeHtml(record.issueDate) + '"></td>' +
+
+                            '<td><button type="button" class="license-delete-btn" ' +
+                            'data-delete-row="' + index + '" title="Delete">' +
+                            '<i class="bi bi-trash"></i></button></td>';
+
+                    } else {
+
+                        row.innerHTML =
+                            '<td>' + escapeHtml(record.licenseName || "-") + '</td>' +
+                            '<td>' + escapeHtml(record.issueDate || "-") + '</td>' +
+                            '<td>-</td>';
+                    }
+
+                    tableBody.appendChild(row);
+                });
+
+                updateCount();
+            }
+
+            function setEditMode(enabled) {
+
+                isEditing = enabled;
+
+                editBtn.hidden = enabled;
+                addBtn.hidden = !enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+
+                renderTable();
+            }
+
+            function loadSavedData() {
+
+                try {
+
+                    const saved = localStorage.getItem(storageKey);
+
+                    records = saved ? JSON.parse(saved) : [];
+
+                    if (!Array.isArray(records)) {
+                        records = [];
+                    }
+
+                } catch (error) {
+
+                    records = [];
+                    console.error("Unable to load license details:", error);
+                }
+
+                renderTable();
+            }
+
+            editBtn.addEventListener("click", function () {
+
+                originalRecords = records.map(x => ({ ...x }));
+
+                setEditMode(true);
+            });
+
+            addBtn.addEventListener("click", function () {
+
+                collectInputs();
+
+                records.push({
+                    licenseName: "",
+                    issueDate: ""
+                });
+
+                renderTable();
+            });
+
+            tableBody.addEventListener("click", function (event) {
+
+                const deleteButton = event.target.closest("[data-delete-row]");
+
+                if (!deleteButton || !isEditing) return;
+
+                const index = Number(deleteButton.dataset.deleteRow);
+
+                collectInputs();
+
+                records.splice(index, 1);
+
+                renderTable();
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                collectInputs();
+
+                const invalid = records.some(function (record) {
+                    return !record.licenseName.trim() || !record.issueDate;
+                });
+
+                if (invalid) {
+                    alert("Please enter License Name and Issue Date for every record.");
+                    return;
+                }
+
+                try {
+
+                    localStorage.setItem(storageKey, JSON.stringify(records));
+
+                    originalRecords = records.map(x => ({ ...x }));
+
+                    setEditMode(false);
+
+                    alert("License Details saved successfully in this browser.");
+
+                } catch (error) {
+
+                    alert("Unable to save license details.");
+
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+
+                records = originalRecords.map(x => ({ ...x }));
+
+                setEditMode(false);
+            });
+
+            loadSavedData();
+            setEditMode(false);
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const employeeId = "@Model.EmployeeId";
+            const storageKey = "othersProfile_" + employeeId;
+
+            const editBtn = document.getElementById("othersEditBtn");
+            const saveBtn = document.getElementById("othersSaveBtn");
+            const cancelBtn = document.getElementById("othersCancelBtn");
+
+            const languageTags = document.getElementById("languageTags");
+            const vehicleTags = document.getElementById("vehicleTags");
+
+            const languageInput = document.getElementById("languageInput");
+            const vehicleInput = document.getElementById("vehicleInput");
+
+            const languageBox = document.getElementById("languageTagBox");
+            const vehicleBox = document.getElementById("vehicleTagBox");
+
+            const bloodGroup = document.getElementById("othersBloodGroup");
+            const officialMobile = document.getElementById("othersOfficialMobile");
+            const alternateMobile = document.getElementById("othersAlternateMobile");
+            const dateOfBirth = document.getElementById("othersDateOfBirth");
+            const interest = document.getElementById("othersInterest");
+
+            const maritalRadios = document.querySelectorAll(
+                'input[name="othersMaritalStatus"]'
+            );
+
+            if (!editBtn || !saveBtn || !cancelBtn) return;
+
+            let languages = ["English", "Hindi", "Telugu", "Kannada"];
+            let vehicles = ["Bike"];
+
+            let originalData = {};
+
+            function getData() {
+                return {
+                    languages: [...languages],
+                    vehicles: [...vehicles],
+                    bloodGroup: bloodGroup.value,
+                    officialMobile: officialMobile.value,
+                    alternateMobile: alternateMobile.value,
+                    dateOfBirth: dateOfBirth.value,
+                    maritalStatus: document.querySelector(
+                        'input[name="othersMaritalStatus"]:checked'
+                    )?.value || "",
+                    interest: interest.value
+                };
+            }
+
+            function setData(data) {
+
+                languages = Array.isArray(data.languages)
+                    ? [...data.languages] : [];
+
+                vehicles = Array.isArray(data.vehicles)
+                    ? [...data.vehicles] : [];
+
+                bloodGroup.value = data.bloodGroup || "";
+                officialMobile.value = data.officialMobile || "";
+                alternateMobile.value = data.alternateMobile || "";
+                dateOfBirth.value = data.dateOfBirth || "";
+                interest.value = data.interest || "";
+
+                maritalRadios.forEach(function (radio) {
+                    radio.checked = radio.value === (data.maritalStatus || "");
+                });
+
+                renderTags();
+            }
+
+            function renderTagList(container, items, type) {
+
+                container.innerHTML = "";
+
+                items.forEach(function (item, index) {
+
+                    const tag = document.createElement("span");
+                    tag.className = "others-tag";
+
+                    const text = document.createElement("span");
+                    text.textContent = item;
+
+                    const remove = document.createElement("button");
+                    remove.type = "button";
+                    remove.className = "others-tag-remove";
+                    remove.innerHTML = "&times;";
+                    remove.title = "Remove";
+
+                    remove.addEventListener("click", function () {
+
+                        if (type === "language") {
+                            languages.splice(index, 1);
+                        } else {
+                            vehicles.splice(index, 1);
+                        }
+
+                        renderTags();
+                    });
+
+                    tag.appendChild(text);
+                    tag.appendChild(remove);
+                    container.appendChild(tag);
+                });
+            }
+
+            function renderTags() {
+                renderTagList(languageTags, languages, "language");
+                renderTagList(vehicleTags, vehicles, "vehicle");
+            }
+
+            function addTag(input, type) {
+
+                const value = input.value.trim();
+
+                if (!value) return;
+
+                const list = type === "language" ? languages : vehicles;
+
+                const alreadyExists = list.some(function (item) {
+                    return item.toLowerCase() === value.toLowerCase();
+                });
+
+                if (alreadyExists) {
+                    input.value = "";
+                    return;
+                }
+
+                list.push(value);
+                input.value = "";
+
+                renderTags();
+            }
+
+            languageInput.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === ",") {
+                    event.preventDefault();
+                    addTag(languageInput, "language");
+                }
+            });
+
+            vehicleInput.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === ",") {
+                    event.preventDefault();
+                    addTag(vehicleInput, "vehicle");
+                }
+            });
+
+            function setEditMode(enabled) {
+
+                [
+                    bloodGroup,
+                    officialMobile,
+                    alternateMobile,
+                    dateOfBirth,
+                    interest
+                ].forEach(function (field) {
+                    field.disabled = !enabled;
+                });
+
+                maritalRadios.forEach(function (radio) {
+                    radio.disabled = !enabled;
+                });
+
+                languageInput.disabled = !enabled;
+                vehicleInput.disabled = !enabled;
+
+                languageBox.classList.toggle("editing", enabled);
+                vehicleBox.classList.toggle("editing", enabled);
+
+                editBtn.hidden = enabled;
+                saveBtn.hidden = !enabled;
+                cancelBtn.hidden = !enabled;
+            }
+
+            function loadSavedData() {
+
+                try {
+
+                    const saved = localStorage.getItem(storageKey);
+
+                    if (saved) {
+                        setData(JSON.parse(saved));
+                    } else {
+                        renderTags();
+                    }
+
+                } catch (error) {
+
+                    console.error("Unable to load Other Details:", error);
+                    renderTags();
+                }
+            }
+
+            editBtn.addEventListener("click", function () {
+
+                originalData = getData();
+
+                setEditMode(true);
+            });
+
+            saveBtn.addEventListener("click", function () {
+
+                addTag(languageInput, "language");
+                addTag(vehicleInput, "vehicle");
+
+                if (officialMobile.value.trim() &&
+                    !/^\d{10}$/.test(officialMobile.value.trim())) {
+
+                    alert("Please enter a valid 10-digit Official Mobile number.");
+                    officialMobile.focus();
+                    return;
+                }
+
+                if (alternateMobile.value.trim() &&
+                    !/^\d{10}$/.test(alternateMobile.value.trim())) {
+
+                    alert("Please enter a valid 10-digit Alternate Mobile number.");
+                    alternateMobile.focus();
+                    return;
+                }
+
+                if (dateOfBirth.value &&
+                    new Date(dateOfBirth.value) > new Date()) {
+
+                    alert("Date of Birth cannot be in the future.");
+                    dateOfBirth.focus();
+                    return;
+                }
+
+                try {
+
+                    localStorage.setItem(
+                        storageKey,
+                        JSON.stringify(getData())
+                    );
+
+                    originalData = getData();
+
+                    setEditMode(false);
+
+                    alert("Other Details saved successfully in this browser.");
+
+                } catch (error) {
+
+                    alert("Unable to save Other Details. Browser storage may be full.");
+                    console.error(error);
+                }
+            });
+
+            cancelBtn.addEventListener("click", function () {
+
+                setData(originalData);
+
+                languageInput.value = "";
+                vehicleInput.value = "";
+
+                setEditMode(false);
+            });
+
+            loadSavedData();
+            setEditMode(false);
+
+        });
+    </script>
+
+}

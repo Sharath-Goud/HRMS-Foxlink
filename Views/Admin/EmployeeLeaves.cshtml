@@ -1,0 +1,283 @@
+﻿@{
+    ViewData["Title"] = "Employee Leaves";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .employee-leaves-page,
+    .employee-leaves-page * {
+        box-sizing: border-box;
+    }
+
+    .employee-leaves-page {
+        width: 100%;
+        min-height: calc(100vh - 65px);
+        padding: 10px 14px;
+        background: #f0f4f9;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #344256;
+    }
+
+    /* Main panel */
+    .employee-leaves-panel {
+        width: 100%;
+        background: #fff;
+        border: 1px solid #d7e1eb;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(30, 64, 100, .06);
+    }
+
+    /* Blue heading */
+    .employee-leaves-header {
+        min-height: 46px;
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #3283c8, #1769a8);
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .employee-leaves-body {
+        padding: 12px 14px 16px;
+    }
+
+
+    /* Filters */
+    .employee-leaves-filters {
+        display: grid;
+        grid-template-columns:
+            minmax(130px, 1fr)
+            minmax(140px, 1fr)
+            minmax(180px, 1.15fr)
+            auto
+            auto;
+        align-items: end;
+        gap: 13px;
+    }
+
+    .employee-leaves-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+    }
+
+    .employee-leaves-field label {
+        margin: 0;
+        color: #263b53;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 18px;
+    }
+
+    .employee-leaves-field select {
+        width: 100%;
+        height: 38px;
+        padding: 0 11px;
+        border: 1px solid #d5dce5;
+        border-radius: 6px;
+        background: #fff;
+        color: #475569;
+        font-size: 13px;
+        outline: none;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .employee-leaves-field select:focus {
+        border-color: #3283c8;
+        box-shadow: 0 0 0 3px rgba(50, 131, 200, .10);
+    }
+
+    /* Buttons */
+    .employee-leaves-btn {
+        height: 38px;
+        min-width: 88px;
+        padding: 0 15px;
+        border: none;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 650;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: .2s;
+    }
+
+    .employee-leaves-search {
+        background: linear-gradient(135deg, #0bad78, #079963);
+    }
+
+    .employee-leaves-search:hover {
+        background: #078858;
+    }
+
+    .employee-leaves-all {
+        background: linear-gradient(135deg, #16b9dc, #079bc0);
+    }
+
+    .employee-leaves-all:hover {
+        background: #0787aa;
+    }
+
+    .employee-leaves-btn i {
+        margin-right: 5px;
+    }
+
+    /* Responsive */
+    @@media (max-width: 1000px) {
+        .employee-leaves-filters {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .employee-leaves-page {
+            padding: 8px;
+        }
+
+        .employee-leaves-body {
+            padding: 10px;
+        }
+
+        .employee-leaves-filters {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+        }
+    }
+
+    @@media (max-width: 420px) {
+        .employee-leaves-filters {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="employee-leaves-page">
+
+    <div class="employee-leaves-panel">
+
+        <!-- PAGE HEADER -->
+        <div class="employee-leaves-header">
+            <i class="bi bi-calendar2-check me-2"></i>
+            Employee Leaves
+        </div>
+
+        <div class="employee-leaves-body">
+
+            <!-- FILTER SECTION -->
+            <div class="employee-leaves-filters">
+
+                <!-- YEAR -->
+                <div class="employee-leaves-field">
+                    <label for="leaveYear">Year</label>
+
+                    <select id="leaveYear">
+                        <option value="2026" selected>2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                    </select>
+                </div>
+
+                <!-- MONTH -->
+                <div class="employee-leaves-field">
+                    <label for="leaveMonth">Month</label>
+
+                    <select id="leaveMonth">
+                        <option value="">Select Month</option>
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+
+                <!-- EMPLOYEE -->
+                <div class="employee-leaves-field">
+                    <label for="leaveEmployee">Employee</label>
+
+                    <select id="leaveEmployee">
+                        <option value="">-- Select Employee --</option>
+                        <option value="2063907">
+                            G SHARATH GOUD - 2063907
+                        </option>
+                      
+                    </select>
+                </div>
+
+                <!-- SEARCH -->
+                <button type="button"
+                        class="employee-leaves-btn employee-leaves-search"
+                        onclick="searchEmployeeLeaves()">
+                    <i class="bi bi-search"></i>Search
+                </button>
+
+                <!-- GET ALL -->
+                <button type="button"
+                        class="employee-leaves-btn employee-leaves-all"
+                        onclick="getAllEmployeeLeaves()">
+                    <i class="bi bi-download"></i>Get All
+                </button>
+
+            </div>
+
+            <!-- Static page: results section can be added later -->
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function searchEmployeeLeaves() {
+
+        const year = document.getElementById("leaveYear").value;
+        const month = document.getElementById("leaveMonth").value;
+        const employee = document.getElementById("leaveEmployee").value;
+
+        if (!year) {
+            alert("Please select Year.");
+            return;
+        }
+
+        if (!month) {
+            alert("Please select Month.");
+            return;
+        }
+
+        if (!employee) {
+            alert("Please select Employee.");
+            return;
+        }
+
+        // Static UI only. Database integration can be added later.
+        console.log("Year:", year);
+        console.log("Month:", month);
+        console.log("Employee:", employee);
+    }
+
+    function getAllEmployeeLeaves() {
+
+        document.getElementById("leaveMonth").value = "";
+        document.getElementById("leaveEmployee").value = "";
+
+        // Static UI only. Database integration can be added later.
+        console.log("Get all employee leaves for selected year.");
+    }
+
+</script>

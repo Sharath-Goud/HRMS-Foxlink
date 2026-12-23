@@ -1,0 +1,640 @@
+﻿@model HRMS_Foxlink.Models.Employee.EmployeeCalendarViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewData["Title"] = "Employee Calendar";
+
+    var previousMonth = Model.SelectedMonth.AddMonths(-1);
+    var nextMonth = Model.SelectedMonth.AddMonths(1);
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/pages/employee-calendar.css"
+          asp-append-version="true" />
+}
+
+<div class="employee-calendar-page">
+
+    
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ========================================================= -->
+
+    <div class="calendar-layout">
+
+
+        <!-- ===================================================== -->
+        <!-- LEFT CALENDAR -->
+        <!-- ===================================================== -->
+
+        <section class="calendar-main-card">
+
+
+            <!-- TOOLBAR -->
+
+            <div class="calendar-toolbar">
+
+
+                <div class="employee-selector">
+
+                    <div class="selector-icon">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <select id="employeeSelector">
+
+                        @foreach (var employee in Model.Employees)
+                        {
+                            <option value="@employee.EmployeeId"
+                                    selected="@(employee.EmployeeId == "2063907")">
+
+                                @employee.EmployeeId -
+                                @employee.EmployeeName
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+                <div class="calendar-actions">
+
+                    <a class="btn-calendar primary"
+                       href="@Url.Action(
+                                                  "Calendar",
+                                                  "Employee",
+                                                  new
+                                                  {
+                                                      year = Model.SelectedMonth.Year,
+                                                      month = Model.SelectedMonth.Month
+                                                  })">
+
+                        <i class="bi bi-calendar-check"></i>
+
+                        Load Calendar
+
+                    </a>
+
+
+                    <button type="button"
+                            class="btn-calendar danger"
+                            onclick="resetCalendar()">
+
+                        <i class="bi bi-x-circle"></i>
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MONTH NAVIGATION -->
+
+            <div class="calendar-month-header">
+
+
+                <div class="month-navigation">
+
+                    <a href="@Url.Action(
+                                               "Calendar",
+                                               "Employee",
+                                               new
+                                               {
+                                                   year = previousMonth.Year,
+                                                   month = previousMonth.Month
+                                               })"
+                       class="month-nav-button">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </a>
+
+
+                </div>
+
+
+                <div class="month-title">
+
+                    <span>
+                        @Model.SelectedMonth.ToString("MMMM") - @Model.SelectedMonth.Year
+                    </span>
+
+
+                </div>
+
+
+                <a href="@Url.Action(
+                                       "Calendar",
+                                       "Employee",
+                                       new
+                                       {
+                                           year = nextMonth.Year,
+                                           month = nextMonth.Month
+                                       })"
+                   class="month-nav-button">
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- LEGEND -->
+
+            <div class="calendar-legend">
+
+                <div class="legend-item">
+                    <span class="legend-dot present"></span>
+                    Present
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot weekoff"></span>
+                    Week Off
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot leave"></span>
+                    Leave
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot late"></span>
+                    Late
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-dot holiday"></span>
+                    Holiday
+                </div>
+
+            </div>
+
+
+            <!-- CALENDAR -->
+
+            <div class="calendar-wrapper">
+
+                <div class="calendar-week-header">
+
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+
+                </div>
+
+
+                <div class="calendar-grid">
+
+                    @foreach (var day in Model.CalendarDays)
+                    {
+                        <div class="calendar-cell
+                                 @(day.IsCurrentMonth ? "" : "other-month")
+                                 @(day.IsToday ? "today" : "")">
+
+
+                            <div class="calendar-cell-header">
+
+                                <span class="calendar-day-number">
+                                    @day.Date.Day
+                                </span>
+
+                                @if (day.IsToday)
+                                {
+                                    <span class="today-badge">
+                                        TODAY
+                                    </span>
+                                }
+
+                            </div>
+
+
+                            @if (day.IsCurrentMonth &&
+                                                    !string.IsNullOrEmpty(day.Status))
+                            {
+                                <div class="calendar-event-stack">
+
+
+                                    <div class="calendar-event event-shift">
+
+                                        <span class="event-dot"></span>
+
+                                        @if (day.IsWeekend)
+                                        {
+                                            <span>
+                                                GS
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span>
+                                                GS
+                                            </span>
+                                        }
+
+                                    </div>
+
+
+                                    @if (!string.IsNullOrEmpty(day.Time))
+                                    {
+                                        <div class="calendar-event
+                                                                event-@day.StatusClass">
+
+                                            <i class="bi bi-clock"></i>
+
+                                            @day.Time
+
+                                        </div>
+                                    }
+
+
+                                    @if (!string.IsNullOrEmpty(day.EffectiveTime))
+                                    {
+                                        <div class="calendar-event event-effective">
+
+                                            <i class="bi bi-lightning-fill"></i>
+
+                                            @day.EffectiveTime
+
+                                        </div>
+                                    }
+
+
+                                    @if (day.StatusClass == "late")
+                                    {
+                                        <div class="calendar-event event-late">
+
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+
+                                            Late: 00:48
+
+                                        </div>
+                                    }
+
+
+                                    @if (day.StatusClass == "leave")
+                                    {
+                                        <div class="calendar-event event-leave">
+
+                                            <i class="bi bi-airplane-fill"></i>
+
+                                            @day.Status
+
+                                        </div>
+
+                                        <div class="calendar-event event-approved">
+
+                                            <i class="bi bi-check-circle-fill"></i>
+
+                                            @day.ApprovalStatus
+
+                                        </div>
+                                    }
+
+
+                                    @if (day.StatusClass == "mispunch")
+                                    {
+                                        <div class="calendar-event event-mispunch">
+
+                                            <i class="bi bi-exclamation-circle-fill"></i>
+
+                                            @day.Status
+
+                                        </div>
+                                    }
+
+
+                                    @if (day.StatusClass == "weekoff")
+                                    {
+                                        <div class="calendar-event event-weekoff">
+
+                                            <i class="bi bi-moon-stars-fill"></i>
+
+                                            Week Off
+
+                                        </div>
+                                    }
+
+
+                                    @if (day.StatusClass == "holiday")
+                                    {
+                                        <div class="calendar-event event-holiday">
+
+                                            <i class="bi bi-gift-fill"></i>
+
+                                            @day.Status
+
+                                        </div>
+                                    }
+
+
+                                    @if (!string.IsNullOrEmpty(day.Remarks))
+                                    {
+                                        <div class="calendar-event event-validation">
+
+                                            <i class="bi bi-shield-check"></i>
+
+                                            @day.Remarks
+
+                                        </div>
+                                    }
+
+                                </div>
+
+                            }
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- RIGHT SIDEBAR -->
+        <!-- ===================================================== -->
+
+        <aside class="calendar-sidebar">
+
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="side-section">
+
+                <div class="side-section-title">
+
+                    <span class="side-title-icon">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </span>
+
+                    Employee Leave
+
+                </div>
+
+
+                <button class="side-action action-blue">
+
+                    <span>
+                        <i class="bi bi-plus-circle-fill"></i>
+                    </span>
+
+                    Apply
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+
+                <button class="side-action action-yellow">
+
+                    <span>
+                        <i class="bi bi-list-check"></i>
+                    </span>
+
+                    Track
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+
+                <button class="side-action action-green">
+
+                    <span>
+                        <i class="bi bi-check-circle-fill"></i>
+                    </span>
+
+                    Pending for Approvals
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+
+                <button class="side-action action-orange">
+
+                    <span>
+                        <i class="bi bi-calendar-event-fill"></i>
+                    </span>
+
+                    Holiday List
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- LEAVE BALANCE -->
+
+            <div class="side-section">
+
+                <div class="side-section-title">
+
+                    <span class="side-title-icon purple">
+                        <i class="bi bi-pie-chart-fill"></i>
+                    </span>
+
+                    Leave Balance
+
+                </div>
+
+
+                <div class="premium-table-wrapper">
+
+                    <table class="premium-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Leave</th>
+                                <th>Opening</th>
+                                <th>Credit</th>
+                                <th>Used</th>
+                                <th>Balance</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var leave in Model.LeaveBalances)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @leave.LeaveType
+                                    </td>
+
+                                    <td>
+                                        @leave.Opening.ToString("0.00")
+                                    </td>
+
+                                    <td>
+                                        @leave.Credit.ToString("0.00")
+                                    </td>
+
+                                    <td>
+                                        @leave.Used.ToString("0.00")
+                                    </td>
+
+                                    <td class="balance-value">
+                                        @leave.Balance.ToString("0.00")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPROVAL SUMMARY -->
+
+            <div class="side-section">
+
+                <div class="side-section-title">
+
+                    <span class="side-title-icon green">
+                        <i class="bi bi-check2-square"></i>
+                    </span>
+
+                    Approval Summary
+
+                </div>
+
+
+                <div class="premium-table-wrapper">
+
+                    <table class="premium-table approval-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Event</th>
+                                <th>Approved</th>
+                                <th>Pending</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model.ApprovalSummary)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @item.Event
+                                    </td>
+
+                                    <td>
+                                        @item.Approved
+                                    </td>
+
+                                    <td>
+                                        @item.Pending
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        function goToday() {
+
+            const today = new Date();
+
+            window.location.href =
+                '@Url.Action("Calendar", "Employee")'
+                + '?year=' + today.getFullYear()
+                + '&month=' + (today.getMonth() + 1);
+        }
+
+
+        function resetCalendar() {
+
+            window.location.href =
+                '@Url.Action("Calendar", "Employee")';
+
+        }
+
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const employeeSelector =
+                    document.getElementById("employeeSelector");
+
+                if (employeeSelector) {
+
+                    employeeSelector.addEventListener(
+                        "change",
+                        function () {
+
+                            const employeeId =
+                                this.value;
+
+                            const year =
+                                '@Model.SelectedMonth.Year';
+
+                            const month =
+                                '@Model.SelectedMonth.Month';
+
+                            window.location.href =
+                                '@Url.Action("Calendar", "Employee")'
+                                + '?year=' + year
+                                + '&month=' + month
+                                + '&employeeId=' + employeeId;
+
+                        });
+                }
+
+            });
+
+    </script>
+}

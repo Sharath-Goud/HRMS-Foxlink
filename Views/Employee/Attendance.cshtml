@@ -1,0 +1,632 @@
+﻿@model HRMS_Foxlink.Models.Employee.AttendanceViewModel
+
+@{
+    ViewData["Title"] = "Attendance Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/attendance.css" asp-append-version="true" />
+}
+
+<div class="attendance-page">
+
+    <!-- PAGE HEADER -->
+    <div class="attendance-page-header">
+        <div>
+            <h2>
+                <i class="bi bi-calendar2-check"></i>
+                Attendance Management
+            </h2>
+        </div>
+    </div>
+
+    <!-- FILTER CARD -->
+    <div class="attendance-filter-card">
+
+        <form method="get"
+              asp-controller="Employee"
+              asp-action="Attendance"
+              id="attendanceFilterForm">
+
+            <div class="attendance-filter-grid">
+
+                <div class="attendance-filter-item">
+                    <label for="FromDate">From Date</label>
+                    <div class="attendance-input-wrapper">
+                        <i class="bi bi-calendar-event"></i>
+                        <input type="date"
+                               id="FromDate"
+                               name="fromDate"
+                               value="@Model.FromDate.ToString("yyyy-MM-dd")" />
+                    </div>
+                </div>
+
+                <div class="attendance-filter-item">
+                    <label for="ToDate">To Date</label>
+                    <div class="attendance-input-wrapper">
+                        <i class="bi bi-calendar-event"></i>
+                        <input type="date"
+                               id="ToDate"
+                               name="toDate"
+                               value="@Model.ToDate.ToString("yyyy-MM-dd")" />
+                    </div>
+                </div>
+
+                <div class="attendance-filter-item">
+                    <label for="employeeId">Employee</label>
+                    <div class="attendance-input-wrapper">
+                        <i class="bi bi-person"></i>
+                        <select id="employeeId" name="employeeId">
+                            <option value="">Select Employee</option>
+
+                            @foreach (var employee in Model.Employees)
+                            {
+                                <option value="@employee.EmployeeId"
+                                        selected="@(Model.SelectedEmployeeId == employee.EmployeeId)">
+                                    @employee.DisplayName
+                                </option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="attendance-filter-item">
+                    <label for="category">Category</label>
+                    <div class="attendance-input-wrapper">
+                        <i class="bi bi-layers"></i>
+                        <select id="category" name="category">
+                            <option value="">Select Category</option>
+
+                            @foreach (var item in Model.Categories)
+                            {
+                                <option value="@item.CategoryId"
+                                        selected="@(Model.SelectedCategory == item.CategoryId)">
+                                    @item.CategoryName
+                                </option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="attendance-filter-actions">
+                    <button type="submit" class="attendance-btn attendance-btn-search">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+
+                    <button type="button"
+                            class="attendance-btn attendance-btn-success"
+                            id="getAllEmployeesBtn">
+                        <i class="bi bi-download"></i>
+                        Get All Employees
+                    </button>
+
+                    <button type="button"
+                            class="attendance-btn attendance-btn-danger"
+                            id="shiftProcessBtn">
+                        <i class="bi bi-arrow-repeat"></i>
+                        Shift Process
+                    </button>
+
+                    <button type="button"
+                            class="attendance-btn attendance-btn-lock"
+                            id="lockAllBtn"
+                            title="Lock All">
+                        <i class="bi bi-lock-fill"></i>
+                    </button>
+
+                    <button type="button"
+                            class="attendance-btn attendance-btn-unlock"
+                            id="unlockAllBtn"
+                            title="Unlock All">
+                        <i class="bi bi-unlock-fill"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <input type="hidden" name="pageSize" value="@Model.PageSize" />
+
+        </form>
+
+    </div>
+
+    <!-- ATTENDANCE TABLE CARD -->
+    <div class="attendance-table-card">
+
+        <div class="attendance-table-toolbar">
+
+            <div class="attendance-show-entries">
+                <label for="attendancePageSize">Show</label>
+
+                <select id="attendancePageSize">
+                    <option value="10" selected="@(Model.PageSize == 10)">10</option>
+                    <option value="25" selected="@(Model.PageSize == 25)">25</option>
+                    <option value="50" selected="@(Model.PageSize == 50)">50</option>
+                    <option value="100" selected="@(Model.PageSize == 100)">100</option>
+                </select>
+
+                <span>entries</span>
+            </div>
+
+            <div class="attendance-table-search">
+                <label for="attendanceSearch">Search:</label>
+
+                <div class="attendance-search-input">
+                    <i class="bi bi-search"></i>
+                    <input type="text"
+                           id="attendanceSearch"
+                           placeholder="Search by EmpId / Name ..."
+                           value="@Model.SearchText" />
+                </div>
+            </div>
+
+        </div>
+
+        <div class="attendance-table-container">
+
+            <table class="attendance-table" id="attendanceTable">
+
+                <thead>
+                    <tr>
+                        <th class="attendance-lock-column">
+                            <i class="bi bi-lock-fill"></i>
+                        </th>
+                        <th data-sort="employeeId">EmpId <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th data-sort="employeeName">Employee Name <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th data-sort="day">Day <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th data-sort="inDate">In Date <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>In Time <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>Out Date <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>Out Time <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>Duration <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>OT <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>OTC <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>Late <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>Early <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>Shift <i class="bi bi-arrow-down-up sort-icon"></i></th>
+                        <th>Change Shift</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceTableBody">
+
+                    @if (Model.AttendanceRecords != null && Model.AttendanceRecords.Any())
+                    {
+                        foreach (var item in Model.AttendanceRecords)
+                        {
+                            <tr data-id="@item.Id"
+                                data-locked="@item.IsLocked.ToString().ToLower()">
+
+                                <td class="attendance-lock-column">
+                                    <button type="button"
+                                            class="row-lock-btn @(item.IsLocked ? "locked" : "unlocked")"
+                                            title="@(item.IsLocked ? "Unlock Record" : "Lock Record")">
+                                        <i class="bi @(item.IsLocked ? "bi-lock-fill" : "bi-unlock-fill")"></i>
+                                    </button>
+                                </td>
+
+                                <td>
+                                    <span class="attendance-employee-id">
+                                        @item.EmployeeId
+                                    </span>
+                                </td>
+
+                                <td class="employee-name-cell">
+                                    @item.EmployeeName
+                                </td>
+
+                                <td>@item.Day</td>
+
+                                <td>@(item.InDate?.ToString("dd/MM/yyyy") ?? "-")</td>
+
+                                <td>@(string.IsNullOrWhiteSpace(item.InTime) ? "-" : item.InTime)</td>
+
+                                <td>@(item.OutDate?.ToString("dd/MM/yyyy") ?? "-")</td>
+
+                                <td>@(string.IsNullOrWhiteSpace(item.OutTime) ? "-" : item.OutTime)</td>
+
+                                <td>@(string.IsNullOrWhiteSpace(item.Duration) ? "-" : item.Duration)</td>
+
+                                <td>@(string.IsNullOrWhiteSpace(item.OT) ? "-" : item.OT)</td>
+
+                                <td>@(string.IsNullOrWhiteSpace(item.OTC) ? "-" : item.OTC)</td>
+
+                                <td>@(string.IsNullOrWhiteSpace(item.Late) ? "-" : item.Late)</td>
+
+                                <td>@(string.IsNullOrWhiteSpace(item.Early) ? "-" : item.Early)</td>
+
+                                <td>
+                                    <span class="attendance-shift-badge">
+                                        @item.Shift
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <select class="attendance-shift-select"
+                                            data-original-shift="@item.Shift">
+
+                                        <option value="">Select Shift</option>
+
+                                        @foreach (var shift in Model.Shifts)
+                                        {
+                                            <option value="@shift.ShiftCode"
+                                                    selected="@(item.ChangeShift == shift.ShiftCode)">
+                                                @shift.ShiftCode
+                                            </option>
+                                        }
+
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <span class="attendance-status-badge status-@((item.Status ?? "").ToLower())">
+                                        @item.Status
+                                    </span>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="16" class="attendance-empty-state">
+                                <i class="bi bi-calendar-x"></i>
+                                <span>No attendance records found.</span>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- TABLE FOOTER -->
+        <div class="attendance-table-footer">
+
+            <div class="attendance-record-info" id="attendanceRecordInfo">
+                Showing
+                <strong>@(Model.TotalRecords == 0 ? 0 : 1)</strong>
+                to
+                <strong>@Model.AttendanceRecords.Count</strong>
+                of
+                <strong>@Model.TotalRecords</strong>
+                entries
+            </div>
+
+            <div class="attendance-pagination" id="attendancePagination">
+                <button type="button" id="attendancePrevious" disabled>
+                    Previous
+                </button>
+
+                <span class="attendance-current-page">1</span>
+
+                <button type="button" id="attendanceNext" disabled>
+                    Next
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const table = document.getElementById("attendanceTable");
+            const tbody = document.getElementById("attendanceTableBody");
+
+            if (!table || !tbody) return;
+
+            const searchInput = document.getElementById("attendanceSearch");
+            const pageSizeSelect = document.getElementById("attendancePageSize");
+
+            const recordInfo = document.getElementById("attendanceRecordInfo");
+            const pagination = document.getElementById("attendancePagination");
+
+            const previousBtn = document.getElementById("attendancePrevious");
+            const nextBtn = document.getElementById("attendanceNext");
+
+            const pageSizeInput = document.querySelector(
+                '#attendanceFilterForm input[name="pageSize"]'
+            );
+
+            let currentPage = 1;
+            let pageSize = Number(pageSizeSelect.value) || 10;
+            let currentSortColumn = -1;
+            let sortAscending = true;
+
+            const originalRows = Array.from(tbody.querySelectorAll("tr[data-id]"));
+
+            let allRows = [...originalRows];
+
+            function getFilteredRows() {
+
+                const searchValue = searchInput.value
+                    .trim()
+                    .toLowerCase();
+
+                return allRows.filter(function (row) {
+
+                    return row.textContent
+                        .toLowerCase()
+                        .includes(searchValue);
+
+                });
+            }
+
+            function renderTable() {
+
+                const filteredRows = getFilteredRows();
+
+                const totalRecords = filteredRows.length;
+
+                const totalPages = Math.max(
+                    1,
+                    Math.ceil(totalRecords / pageSize)
+                );
+
+                if (currentPage > totalPages) {
+                    currentPage = totalPages;
+                }
+
+                const startIndex = (currentPage - 1) * pageSize;
+
+                const visibleRows = filteredRows.slice(
+                    startIndex,
+                    startIndex + pageSize
+                );
+
+                tbody.innerHTML = "";
+
+                if (visibleRows.length === 0) {
+
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="16" class="attendance-empty-state">
+                                <i class="bi bi-search"></i>
+                                No matching attendance records found.
+                            </td>
+                        </tr>`;
+
+                } else {
+
+                    visibleRows.forEach(function (row) {
+                        tbody.appendChild(row);
+                    });
+                }
+
+                const from = totalRecords === 0 ? 0 : startIndex + 1;
+                const to = Math.min(startIndex + pageSize, totalRecords);
+
+                recordInfo.innerHTML =
+                    `Showing <strong>${from}</strong> to <strong>${to}</strong> of <strong>${totalRecords}</strong> entries`;
+
+                previousBtn.disabled = currentPage <= 1;
+                nextBtn.disabled = currentPage >= totalPages;
+
+                let pageHtml = "";
+
+                const maxVisiblePages = 5;
+
+                let startPage = Math.max(
+                    1,
+                    currentPage - Math.floor(maxVisiblePages / 2)
+                );
+
+                let endPage = Math.min(
+                    totalPages,
+                    startPage + maxVisiblePages - 1
+                );
+
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+
+                for (let i = startPage; i <= endPage; i++) {
+
+                    pageHtml += `
+                        <button type="button"
+                                class="attendance-page-number ${i === currentPage ? "active" : ""}"
+                                data-page="${i}">
+                            ${i}
+                        </button>`;
+                }
+
+                pagination.querySelectorAll(".attendance-page-number")
+                    .forEach(function (button) {
+                        button.remove();
+                    });
+
+                nextBtn.insertAdjacentHTML("beforebegin", pageHtml);
+            }
+
+            searchInput.addEventListener("input", function () {
+                currentPage = 1;
+                renderTable();
+            });
+
+            pageSizeSelect.addEventListener("change", function () {
+
+                pageSize = Number(this.value);
+                currentPage = 1;
+
+                pageSizeInput.value = pageSize;
+
+                renderTable();
+            });
+
+            previousBtn.addEventListener("click", function () {
+
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderTable();
+                }
+            });
+
+            nextBtn.addEventListener("click", function () {
+
+                const totalPages = Math.ceil(
+                    getFilteredRows().length / pageSize
+                );
+
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderTable();
+                }
+            });
+
+            pagination.addEventListener("click", function (event) {
+
+                const button = event.target.closest("[data-page]");
+
+                if (!button) return;
+
+                currentPage = Number(button.dataset.page);
+
+                renderTable();
+            });
+
+            // COLUMN SORTING
+
+            table.querySelectorAll("thead th[data-sort]").forEach(function (header) {
+
+                header.style.cursor = "pointer";
+
+                header.addEventListener("click", function () {
+
+                    const columnIndex = Array.from(header.parentElement.children)
+                        .indexOf(header);
+
+                    if (currentSortColumn === columnIndex) {
+                        sortAscending = !sortAscending;
+                    } else {
+                        currentSortColumn = columnIndex;
+                        sortAscending = true;
+                    }
+
+                    allRows.sort(function (a, b) {
+
+                        const first = a.children[columnIndex]?.textContent.trim() || "";
+                        const second = b.children[columnIndex]?.textContent.trim() || "";
+
+                        return sortAscending
+                            ? first.localeCompare(second, undefined, { numeric: true })
+                            : second.localeCompare(first, undefined, { numeric: true });
+                    });
+
+                    currentPage = 1;
+                    renderTable();
+                });
+            });
+
+            // ROW LOCK / UNLOCK
+
+            tbody.addEventListener("click", function (event) {
+
+                const button = event.target.closest(".row-lock-btn");
+
+                if (!button) return;
+
+                const row = button.closest("tr");
+
+                const isLocked = row.dataset.locked === "true";
+
+                const newLockedState = !isLocked;
+
+                row.dataset.locked = String(newLockedState);
+
+                button.classList.toggle("locked", newLockedState);
+                button.classList.toggle("unlocked", !newLockedState);
+
+                button.innerHTML = newLockedState
+                    ? '<i class="bi bi-lock-fill"></i>'
+                    : '<i class="bi bi-unlock-fill"></i>';
+
+                button.title = newLockedState
+                    ? "Unlock Record"
+                    : "Lock Record";
+            });
+
+            // LOCK ALL
+
+            document.getElementById("lockAllBtn")
+                .addEventListener("click", function () {
+
+                    allRows.forEach(function (row) {
+
+                        row.dataset.locked = "true";
+
+                        const button = row.querySelector(".row-lock-btn");
+
+                        if (button) {
+                            button.classList.add("locked");
+                            button.classList.remove("unlocked");
+                            button.innerHTML = '<i class="bi bi-lock-fill"></i>';
+                            button.title = "Unlock Record";
+                        }
+                    });
+
+                    alert("All attendance records locked in this preview.");
+                });
+
+            // UNLOCK ALL
+
+            document.getElementById("unlockAllBtn")
+                .addEventListener("click", function () {
+
+                    allRows.forEach(function (row) {
+
+                        row.dataset.locked = "false";
+
+                        const button = row.querySelector(".row-lock-btn");
+
+                        if (button) {
+                            button.classList.add("unlocked");
+                            button.classList.remove("locked");
+                            button.innerHTML = '<i class="bi bi-unlock-fill"></i>';
+                            button.title = "Lock Record";
+                        }
+                    });
+
+                    alert("All attendance records unlocked in this preview.");
+                });
+
+            // GET ALL EMPLOYEES
+
+            document.getElementById("getAllEmployeesBtn")
+                .addEventListener("click", function () {
+
+                    document.getElementById("employeeId").value = "";
+
+                    document.getElementById("category").value = "";
+
+                    document.getElementById("attendanceFilterForm").submit();
+                });
+
+            // SHIFT PROCESS
+
+            document.getElementById("shiftProcessBtn")
+                .addEventListener("click", function () {
+
+                    if (!confirm("Are you sure you want to process shifts for the displayed attendance records?")) {
+                        return;
+                    }
+
+                    alert("Shift Process is currently in demo mode. No actual shift data has been changed.");
+                });
+
+            // INITIAL TABLE
+
+            renderTable();
+
+        });
+    </script>
+}

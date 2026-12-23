@@ -1,0 +1,837 @@
+﻿@{
+    ViewData["Title"] = "Leave Apply";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .leave-page {
+        width: 100%;
+        padding: 12px 15px;
+        background: #f0f3f8;
+        min-height: calc(100vh - 65px);
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #334155;
+    }
+
+    .leave-panel {
+        background: #fff;
+        border: 1px solid #d5e0eb;
+        border-radius: 5px;
+        margin-bottom: 13px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    }
+
+    .leave-panel-header {
+        height: 40px;
+        padding: 0 13px;
+        background: #3283c8;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        user-select: none;
+    }
+
+        .leave-panel-header .toggle-icon {
+            font-size: 17px;
+            font-weight: bold;
+            color: white;
+        }
+
+    .leave-panel-body {
+        padding: 12px;
+    }
+
+        .leave-panel-body.collapsed {
+            display: none;
+        }
+
+    .leave-filter {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.05fr 1.05fr auto auto;
+        gap: 10px;
+        align-items: end;
+        padding: 8px 0 12px;
+        border-bottom: 1px solid #e5eaf0;
+        margin-bottom: 10px;
+    }
+
+    .leave-field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 650;
+        margin-bottom: 5px;
+    }
+
+    .leave-field input,
+    .leave-field select {
+        width: 100%;
+        height: 37px;
+        padding: 0 9px;
+        border: 1px solid #d4dbe3;
+        border-radius: 3px;
+        background: white;
+        font-size: 12px;
+        color: #475569;
+    }
+
+    .leave-btn {
+        height: 37px;
+        padding: 0 15px;
+        border: 0;
+        border-radius: 4px;
+        color: white;
+        background: #08a66b;
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+        .leave-btn:hover {
+            filter: brightness(.94);
+        }
+
+    .leave-table-tools {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 8px 0;
+        font-size: 12px;
+    }
+
+        .leave-table-tools select,
+        .leave-table-tools input {
+            height: 32px;
+            border: 1px solid #d6dce3;
+            border-radius: 3px;
+            padding: 0 8px;
+            font-size: 12px;
+        }
+
+        .leave-table-tools input {
+            width: 190px;
+        }
+
+    .leave-table-scroll {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .leave-table {
+        width: 100%;
+        min-width: 1000px;
+        border-collapse: collapse;
+        table-layout: auto;
+    }
+
+        .leave-table th {
+            background: #f7f9fb;
+            font-size: 12px;
+            font-weight: 700;
+            color: #344256;
+            padding: 9px 8px;
+            text-align: left;
+            border: 1px solid #e5e9ee;
+            white-space: nowrap;
+        }
+
+        .leave-table td {
+            font-size: 12px;
+            padding: 7px 8px;
+            border: 1px solid #e7e9ec;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .leave-table tbody tr:hover {
+            background: #f7fbff;
+        }
+
+        .leave-table input[type="text"],
+        .leave-table input[type="time"],
+        .leave-table select,
+        .leave-table input[type="file"] {
+            height: 32px;
+            border: 1px solid #d3d8df;
+            border-radius: 2px;
+            padding: 3px 6px;
+            font-size: 12px;
+            max-width: 100%;
+        }
+
+        .leave-table input[type="time"] {
+            width: 105px;
+        }
+
+        .leave-table input[type="text"] {
+            width: 100%;
+            min-width: 120px;
+        }
+
+        .leave-table select {
+            width: 130px;
+        }
+
+        .leave-table input[type="file"] {
+            width: 200px;
+        }
+
+    .leave-status-absent {
+        color: #d62828;
+        font-weight: 700;
+    }
+
+    .leave-status-lop {
+        color: #64748b;
+        font-weight: 650;
+    }
+
+    .leave-table-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 0;
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    .leave-pagination {
+        display: flex;
+        gap: 5px;
+    }
+
+        .leave-pagination button {
+            height: 30px;
+            min-width: 34px;
+            border: 1px solid #dce2e8;
+            background: white;
+            border-radius: 3px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .leave-pagination .active {
+            background: #3283c8;
+            border-color: #3283c8;
+            color: white;
+        }
+
+    .leave-apply-footer {
+        display: flex;
+        justify-content: center;
+        padding: 10px 0 3px;
+    }
+
+    .leave-apply-button {
+        background: #388eb8;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        padding: 8px 19px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+        .leave-apply-button:hover {
+            background: #2779a3;
+        }
+
+    @@media(max-width: 1050px) {
+        .leave-filter {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @@media(max-width: 600px) {
+        .leave-page {
+            padding: 8px;
+        }
+
+        .leave-filter {
+            grid-template-columns: 1fr;
+        }
+
+        .leave-table-tools {
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+            .leave-table-tools input {
+                width: 100%;
+            }
+
+        .leave-table-footer {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    }
+
+    .leave-table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #dce5ef;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .leave-table {
+        width: 100%;
+        min-width: 1100px;
+        border-collapse: separate;
+        border-spacing: 0;
+        table-layout: auto;
+    }
+
+        .leave-table thead th {
+            background: linear-gradient(135deg, #3283c8, #1769a8) !important;
+            color: #ffffff !important;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 13px 10px;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            border: none !important;
+            border-right: 1px solid rgba(255,255,255,.15) !important;
+            border-bottom: 2px solid #145b93 !important;
+        }
+
+            .leave-table thead th:first-child {
+                border-top-left-radius: 7px;
+            }
+
+            .leave-table thead th:last-child {
+                border-top-right-radius: 7px;
+                border-right: none !important;
+            }
+
+        .leave-table tbody td {
+            padding: 10px 9px;
+            font-size: 12px;
+            color: #344256;
+            border: none !important;
+            border-bottom: 1px solid #e8edf3 !important;
+            vertical-align: middle;
+            white-space: nowrap;
+            background: #ffffff;
+        }
+
+        .leave-table tbody tr:nth-child(even) td {
+            background: #f5f9fd;
+        }
+
+        .leave-table tbody tr:hover td {
+            background: #eaf4ff !important;
+            transition: background .15s ease;
+        }
+
+        .leave-table tbody tr:last-child td {
+            border-bottom: none !important;
+        }
+
+        .leave-table input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: #247fc0;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+
+        .leave-table input[type="text"],
+        .leave-table input[type="time"],
+        .leave-table select {
+            height: 34px;
+            border: 1px solid #d4deea;
+            border-radius: 6px;
+            background: #ffffff;
+            padding: 4px 8px;
+            color: #344256;
+            font-size: 12px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+            .leave-table input[type="text"]:focus,
+            .leave-table input[type="time"]:focus,
+            .leave-table select:focus {
+                border-color: #3283c8;
+                box-shadow: 0 0 0 3px rgba(50,131,200,.12);
+            }
+
+        .leave-table input[type="time"] {
+            width: 105px;
+        }
+
+        .leave-table input[type="text"] {
+            width: 100%;
+            min-width: 110px;
+        }
+
+        .leave-table select {
+            width: 130px;
+        }
+
+        .leave-table input[type="file"] {
+            width: 190px;
+            max-width: 100%;
+            font-size: 11px;
+        }
+
+    .leave-status-absent {
+        color: #dc3545 !important;
+        font-weight: 750;
+    }
+
+    .leave-status-lop {
+        color: #d97706 !important;
+        font-weight: 750;
+    }
+
+    .leave-table-tools {
+        margin: 10px 0 12px;
+        color: #475569;
+    }
+
+        .leave-table-tools select,
+        .leave-table-tools input {
+            border: 1px solid #d5dfeb;
+            border-radius: 7px;
+            background: #fff;
+        }
+
+            .leave-table-tools input:focus,
+            .leave-table-tools select:focus {
+                border-color: #3283c8;
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(50,131,200,.10);
+            }
+
+    .leave-pagination button {
+        border-radius: 6px;
+        border: 1px solid #d8e2ed;
+        transition: .2s;
+    }
+
+        .leave-pagination button:not(:disabled):hover {
+            background: #eaf4ff;
+            color: #1769a8;
+            border-color: #3283c8;
+        }
+
+        .leave-pagination button.active {
+            background: linear-gradient(135deg, #3283c8, #1769a8);
+            border-color: #1769a8;
+            color: #fff;
+        }
+
+    .leave-apply-button {
+        background: linear-gradient(135deg, #328fc0, #2475a4);
+        border-radius: 6px;
+        padding: 9px 24px;
+        font-weight: 650;
+        box-shadow: 0 2px 5px rgba(36,117,164,.18);
+        transition: .2s;
+    }
+
+        .leave-apply-button:hover {
+            background: linear-gradient(135deg, #2475a4, #185e89);
+            transform: translateY(-1px);
+        }
+
+    .leave-panel-header {
+        background: linear-gradient(135deg, #3283c8, #1769a8);
+    }
+
+    @@media (max-width: 768px) {
+        .leave-table
+
+    {
+        min-width: 1100px;
+    }
+
+    .leave-table thead th {
+        padding: 11px 8px;
+    }
+
+    .leave-table tbody td {
+        padding: 8px;
+    }
+
+    }
+</style>
+
+<div class="leave-page">
+
+    <!-- EMPLOYEE ABSENCE PANEL -->
+    <div class="leave-panel">
+
+        <div class="leave-panel-header"
+             onclick="toggleLeavePanel('absenceBody','absenceIcon')">
+
+            <span>Employee Absence</span>
+
+            <span class="toggle-icon" id="absenceIcon">−</span>
+        </div>
+
+        <div class="leave-panel-body" id="absenceBody">
+
+            <!-- FILTERS -->
+            <div class="leave-filter">
+
+                <div class="leave-field">
+                    <label>From Date</label>
+                    <input type="date" id="absenceFrom" value="2026-12-01" />
+                </div>
+
+                <div class="leave-field">
+                    <label>To Date</label>
+                    <input type="date" id="absenceTo" value="2026-12-21" />
+                </div>
+
+                <div class="leave-field">
+                    <label>Employee</label>
+                    <select id="absenceEmployee">
+                        <option value="2063907">G SHARATH GOUD - 2063907</option>
+                    </select>
+                </div>
+
+                <div class="leave-field">
+                    <label>Category</label>
+                    <select id="absenceCategory">
+                        <option value="">--Select Category--</option>
+                        <option>IDL</option>
+                        <option>DL</option>
+                    </select>
+                </div>
+
+                <button class="leave-btn" type="button"
+                        onclick="alert('Static demo: Search clicked')">
+                    <i class="bi bi-search"></i> Search
+                </button>
+
+                <button class="leave-btn" type="button"
+                        onclick="resetLeaveFilters()">
+                    <i class="bi bi-search"></i> Get All
+                </button>
+
+            </div>
+
+            <!-- TABLE TOOLS -->
+            <div class="leave-table-tools">
+                <div>
+                    Show
+                    <select id="absencePageSize">
+                        <option>10</option>
+                        <option>25</option>
+                        <option>50</option>
+                    </select>
+                    entries
+                </div>
+
+                <div>
+                    Search:
+                    <input type="text" placeholder="Search..." />
+                </div>
+            </div>
+
+            <!-- ABSENCE TABLE -->
+            <div class="leave-table-scroll">
+
+                <table class="leave-table">
+
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" /></th>
+                            <th>EmpId</th>
+                            <th>Name</th>
+                            <th>In Date</th>
+                            <th>InTime</th>
+                            <th>Out Date</th>
+                            <th>OutTime</th>
+                            <th>Leave Type</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Upload File</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td><input type="checkbox" /></td>
+                            <td>2063907</td>
+                            <td>G SHARATH GOUD</td>
+                            <td>12/09/2026</td>
+                            <td><input type="time" value="07:53:26" /></td>
+                            <td>12/09/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>
+                                <select>
+                                    <option>--Select Leave--</option>
+                                    <option>CL</option>
+                                    <option>SL</option>
+                                    <option>EL</option>
+                                    <option>LOP</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="Reason" /></td>
+                            <td class="leave-status-lop">LOP</td>
+                            <td><input type="file" /></td>
+                        </tr>
+
+                        <tr>
+                            <td><input type="checkbox" /></td>
+                            <td>2063907</td>
+                            <td>G SHARATH GOUD</td>
+                            <td>12/17/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>12/17/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>
+                                <select>
+                                    <option>--Select Leave--</option>
+                                    <option>CL</option>
+                                    <option>SL</option>
+                                    <option>EL</option>
+                                    <option>LOP</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="Reason" /></td>
+                            <td class="leave-status-absent">A</td>
+                            <td><input type="file" /></td>
+                        </tr>
+
+                        <tr>
+                            <td><input type="checkbox" /></td>
+                            <td>2063907</td>
+                            <td>G SHARATH GOUD</td>
+                            <td>12/18/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>12/18/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>
+                                <select>
+                                    <option>--Select Leave--</option>
+                                    <option>CL</option>
+                                    <option>SL</option>
+                                    <option>EL</option>
+                                    <option>LOP</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="Reason" /></td>
+                            <td class="leave-status-absent">A</td>
+                            <td><input type="file" /></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="leave-table-footer">
+                <span>Showing 1 to 3 of 3 entries</span>
+
+                <div class="leave-pagination">
+                    <button disabled>Previous</button>
+                    <button class="active">1</button>
+                    <button disabled>Next</button>
+                </div>
+            </div>
+
+            <div class="leave-apply-footer">
+                <button type="button" class="leave-apply-button"
+                        onclick="alert('Static demo: Apply clicked')">
+                    Apply
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FIRST HALF / SECOND HALF PANEL -->
+    <div class="leave-panel">
+
+        <div class="leave-panel-header"
+             onclick="toggleLeavePanel('halfDayBody','halfDayIcon')">
+
+            <span>First Half - Second Half Day Type</span>
+
+            <span class="toggle-icon" id="halfDayIcon">+</span>
+        </div>
+
+        <div class="leave-panel-body collapsed" id="halfDayBody">
+
+            <div class="leave-table-tools">
+                <div>
+                    Show
+                    <select>
+                        <option>10</option>
+                        <option>25</option>
+                        <option>50</option>
+                    </select>
+                    entries
+                </div>
+
+                <div>
+                    Search:
+                    <input type="text" placeholder="Search..." />
+                </div>
+            </div>
+
+            <div class="leave-table-scroll">
+
+                <table class="leave-table">
+
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" /></th>
+                            <th>EmpId</th>
+                            <th>Name</th>
+                            <th>In Date</th>
+                            <th>InTime</th>
+                            <th>Out Date</th>
+                            <th>OutTime</th>
+                            <th>First Half</th>
+                            <th>Second Half</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td><input type="checkbox" /></td>
+                            <td>2063907</td>
+                            <td>G SHARATH GOUD</td>
+                            <td>12/09/2026</td>
+                            <td><input type="time" value="07:53:26" /></td>
+                            <td>12/09/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>
+                                <select>
+                                    <option>--Select Leave--</option>
+                                    <option>CL</option>
+                                    <option>SL</option>
+                                    <option>EL</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select>
+                                    <option>--Select Leave--</option>
+                                    <option>CL</option>
+                                    <option>SL</option>
+                                    <option>EL</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="Reason" /></td>
+                            <td>LOP</td>
+                        </tr>
+
+                        <tr>
+                            <td><input type="checkbox" /></td>
+                            <td>2063907</td>
+                            <td>G SHARATH GOUD</td>
+                            <td>12/17/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>12/17/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>
+                                <select>
+                                    <option>--Select Leave--</option>
+                                    <option>CL</option>
+                                    <option>SL</option>
+                                    <option>EL</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select>
+                                    <option>--Select Leave--</option>
+                                    <option>CL</option>
+                                    <option>SL</option>
+                                    <option>EL</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="Reason" /></td>
+                            <td class="leave-status-absent">A</td>
+                        </tr>
+
+                        <tr>
+                            <td><input type="checkbox" /></td>
+                            <td>2063907</td>
+                            <td>G SHARATH GOUD</td>
+                            <td>12/18/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>12/18/2026</td>
+                            <td><input type="time" value="00:00" /></td>
+                            <td>
+                                <select>
+                                    <option>--Select Leave--</option>
+                                    <option>CL</option>
+                                    <option>SL</option>
+                                    <option>EL</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select>
+                                    <option>--Select Leave--</option>
+                                    <option>CL</option>
+                                    <option>SL</option>
+                                    <option>EL</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="Reason" /></td>
+                            <td class="leave-status-absent">A</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="leave-table-footer">
+                <span>Showing 1 to 3 of 3 entries</span>
+
+                <div class="leave-pagination">
+                    <button disabled>Previous</button>
+                    <button class="active">1</button>
+                    <button disabled>Next</button>
+                </div>
+            </div>
+
+            <div class="leave-apply-footer">
+                <button type="button" class="leave-apply-button"
+                        onclick="alert('Static demo: Apply clicked')">
+                    Apply
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleLeavePanel(bodyId, iconId) {
+        const body = document.getElementById(bodyId);
+        const icon = document.getElementById(iconId);
+
+        const isCollapsed = body.classList.toggle("collapsed");
+
+        icon.textContent = isCollapsed ? "+" : "−";
+    }
+
+    function resetLeaveFilters() {
+        document.getElementById("absenceCategory").value = "";
+        document.getElementById("absenceFrom").value = "2026-12-01";
+        document.getElementById("absenceTo").value = "2026-12-21";
+        document.getElementById("absenceEmployee").selectedIndex = 0;
+    }
+</script>
